@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaan TV | বাংলা ইন্টারনেট টিভি</title>
+<meta name="description" content="Gaan TV অনলাইন টেলিভিশন। দেখুন নিজস্ব সম্প্রচার ও লাইভ প্রোগ্রাম।">
+<meta name="keywords" content="Gaan TV, Bangla TV, Bangladesh Online TV, Live TV">
+<meta name="author" content="Gaan TV">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Gaan TV | বাংলা ইন্টারনেট টিভি">
+<meta property="og:description" content="Gaan TV অনলাইন টেলিভিশন - ২৪/৭ নিরবচ্ছিন্ন লাইভ সম্প্রচার">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tv.gaantv.com/">
+<meta property="og:site_name" content="Gaan TV">
+
+<!-- SolaimanLipi ও Orbitron ফন্ট -->
+<link href="https://fonts.maateen.me/solaiman-lipi/font.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+:root {
+    --red: #ff1e27;
+    --red-dark: #b30007;
+    --blue-navy: #061224;
+    --blue-light: #0d2547;
+    --accent: #00f2ff;
+    --gold: #ffcc00;
+    --gold-dark: #e6a800;
+    --glass: rgba(10, 15, 28, 0.72);
+    --border-glass: rgba(255, 255, 255, 0.18);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+    font-family: 'SolaimanLipi', Arial, sans-serif;
+    user-select: none;
+}
+
+/* নিজস্ব ভিডিও প্লেয়ার */
+.video-wrapper {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    background: #000;
+}
+#ytPlayer {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    transform: scale(1.15);
+    transform-origin: center center;
+}
+
+/* প্লে ওভারলে */
+#playOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    background: radial-gradient(circle at center, rgba(13, 37, 71, 0.88) 0%, rgba(0, 0, 0, 0.96) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    text-align: center;
+    padding: 20px;
+    transition: opacity 0.5s ease;
+}
+.play-btn {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    color: #fff;
+    border: 4px solid rgba(255,255,255,0.9);
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 0 35px rgba(255, 30, 39, 0.6);
+    transition: transform 0.2s;
+}
+.play-btn:hover {
+    transform: scale(1.08);
+}
+.play-btn::before, .play-btn::after {
+    content: '';
+    position: absolute;
+    border: 2px solid var(--red);
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    z-index: -1;
+    animation: ripple 2s linear infinite;
+}
+.play-btn::after {
+    animation-delay: 1s;
+}
+@keyframes ripple {
+    0% { transform: scale(1); opacity: 0.9; }
+    100% { transform: scale(2.6); opacity: 0; }
+}
+#playerStatus {
+    max-width: 480px;
+    line-height: 1.6;
+    font-size: 16px;
+    color: var(--accent);
+    margin-top: 12px;
+    background: rgba(0,0,0,0.4);
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(0, 242, 255, 0.3);
+}
+
+/* লোগো ও লাইভ সংকেত */
+.header-left {
+    position: fixed;
+    top: 18px;
+    left: 20px;
+    z-index: 1500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.logo-main {
+    display: block;
+    height: 120px;
+    width: auto;
+    max-width: 210px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 15px rgba(0,0,0,0.85));
+}
+.live-tag {
+    background: linear-gradient(90deg, var(--red), var(--red-dark));
+    padding: 4px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 0 12px rgba(255, 30, 39, 0.7);
+    white-space: nowrap;
+}
+.live-dot {
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+    animation: blink 1s infinite;
+}
+@keyframes blink {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.3; transform: scale(0.8); }
+}
+
+/* উপরের টুল বাটন */
+.top-tools {
+    position: fixed;
+    right: 20px;
+    top: 20px;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.tool-btn {
+    background: var(--glass);
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border-glass);
+    cursor: pointer;
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    font-size: 14px;
+}
+.tool-btn:hover {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    border-color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 30, 39, 0.4);
+}
+
+/* ভলিউম কন্ট্রোল */
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 10px 3px 3px;
+    background: var(--glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    backdrop-filter: blur(12px);
+}
+.volume-control .tool-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: transparent;
+}
+.volume-control .tool-btn:hover {
+    background: rgba(255,255,255,0.15);
+    transform: none;
+    box-shadow: none;
+}
+#volumeSlider {
+    width: 90px;
+    height: 4px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+#volumeValue {
+    min-width: 34px;
+    color: var(--accent);
+    font-size: 12px;
+    font-family: 'Orbitron', sans-serif;
+    text-align: right;
+}
+
+/* নিউজ ফুটার */
+.news-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 -4px 25px rgba(0,0,0,0.7);
+}
+
+/* ঘড়ি ও তারিখ */
+.clock-container {
+    position: absolute;
+    bottom: 88px;
+    right: 0;
+    background: linear-gradient(135deg, rgba(6, 18, 36, 0.9), rgba(0, 0, 0, 0.85));
+    padding: 6px 25px 6px 20px;
+    border-right: 6px solid var(--red);
+    border-top: 1px solid var(--border-glass);
+    border-left: 1px solid var(--border-glass);
+    text-align: right;
+    backdrop-filter: blur(10px);
+    border-radius: 16px 0 0 0;
+}
+#clock {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+    text-shadow: 0 0 10px rgba(0, 242, 255, 0.4);
+}
+#date {
+    font-size: 13px;
+    color: #e2e8f0;
+    letter-spacing: 0.5px;
+}
+
+/* ব্রেকিং নিউজ বার */
+.main-bar {
+    display: flex;
+    height: 58px;
+    background: linear-gradient(90deg, var(--blue-navy), var(--blue-light), var(--blue-navy));
+    border-top: 2px solid var(--gold);
+    align-items: center;
+    overflow: hidden;
+    width: 100%;
+}
+.label-brk {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: #fff;
+    padding: 0 22px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 22px;
+    z-index: 10;
+    white-space: nowrap;
+    flex-shrink: 0;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.4);
+}
+.news-flow {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+#newsBar {
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
+    width: 100%;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+}
+
+/* সাব-বার */
+.sub-bar {
+    height: 30px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+.sub-marquee {
+    width: 100%;
+    font-size: 16px;
+    color: #061224;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* পপআপ মডাল */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200000;
+    backdrop-filter: blur(8px);
+    padding: 15px;
+    animation: fadeIn 0.25s ease;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+.modal-box {
+    background: linear-gradient(145deg, #0d1b2a, #1b263b);
+    border: 2px solid var(--red);
+    padding: 35px 28px;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 460px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.7), 0 0 20px rgba(255, 30, 39, 0.2);
+}
+.modal-box h2 {
+    color: var(--gold);
+    margin-bottom: 16px;
+    font-size: 26px;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+    padding-bottom: 10px;
+}
+.modal-box p {
+    font-size: 17px;
+    line-height: 1.75;
+    color: #e2e8f0;
+}
+.modal-box a {
+    color: var(--accent);
+    text-decoration: none;
+}
+.info-badge {
+    display: inline-block;
+    background: rgba(0, 242, 255, 0.12);
+    border: 1px solid rgba(0, 242, 255, 0.35);
+    color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-size: 15px;
+}
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #cbd5e1;
+    transition: color 0.2s;
+}
+.close-btn:hover {
+    color: var(--red);
+}
+
+/* টোস্ট নোটিফিকেশন */
+#toast {
+    position: fixed;
+    bottom: 110px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: linear-gradient(135deg, #00c853, #007e33);
+    color: #fff;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-size: 15px;
+    z-index: 300000;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+#toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* মোবাইল রেসপন্সিভ */
+@media (max-width: 768px) {
+    .header-left {
+        top: 10px;
+        left: 8px;
+        gap: 6px;
+    }
+    .logo-main {
+        height: 68px;
+        max-width: 110px;
+    }
+    .live-tag {
+        font-size: 10px;
+        padding: 2px 7px;
+    }
+    .top-tools {
+        top: 12px;
+        right: 8px;
+        gap: 5px;
+    }
+    .tool-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 12px;
+    }
+    .volume-control {
+        gap: 4px;
+        padding: 2px 6px 2px 2px;
+    }
+    #volumeSlider {
+        width: 55px;
+    }
+    #volumeValue {
+        min-width: 28px;
+        font-size: 10px;
+    }
+    #ytPlayer {
+        transform: scale(1.05);
+    }
+    .clock-container {
+        bottom: 78px;
+        padding: 4px 14px;
+    }
+    #clock {
+        font-size: 17px;
+    }
+    #date {
+        font-size: 11px;
+    }
+    .main-bar {
+        height: 50px;
+    }
+    #newsBar {
+        font-size: 18px;
+    }
+    .label-brk {
+        font-size: 16px;
+        padding: 0 10px;
+    }
+    .sub-bar {
+        height: 28px;
+    }
+    .sub-marquee {
+        font-size: 14px;
+    }
+}
+
+/* ঘোরানোর ফিচার */
+body.rotate-active {
+    transform: rotate(90deg);
+    transform-origin: center center;
+    width: 100vh;
+    height: 100vw;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+}
+</style>
+<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
+<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+</head>
+<body>
+
+<!-- প্লে ওভারলে -->
+<div id="playOverlay" onclick="powerOn()">
+    <div class="play-btn">
+        <i class="fas fa-play"></i>
+    </div>
+    <h2 style="margin-top:25px; letter-spacing:3px; font-family:'Orbitron',sans-serif; font-size:28px; color:#fff;">
+        Gaan <span style="color:var(--red);">TV</span>
+    </h2>
+    <p style="opacity:0.9; margin-top:8px; font-size:18px; color:#e2e8f0;">
+        লাইভ সম্প্রচার দেখতে Play বাটনে ক্লিক করুন
+    </p>
+    <p id="playerStatus">লাইভ টিভি সংযোগ হচ্ছে...</p>
+</div>
+
+<!-- লোগো ও লাইভ -->
+<div class="header-left">
+    <img class="logo-main" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEijweNfSVMGHGWAbAeWWMZn1ryW4DkK-0a7C37Xq2jOTG3X_BKOu0vltAxJVsVle4b5d8pTiknPStjk4n6Iy5_G-SerulwUXothurvhoGKvTAZUOeLV_67Pqd2P7_qoSJ0e8G0QNfMYxwbyg1Kx0D4jMZg3i3d2IVFZ4v4CbD_1a3pKoIxoV7snhGIlGKk/s1600/GaanTV.webp" alt="Gaan TV Logo">
+    <div class="live-tag"><span class="live-dot"></span> LIVE</div>
+</div>
+
+<!-- টুলস -->
+<div class="top-tools">  
+    <div class="volume-control">
+        <button class="tool-btn" id="volumeBtn" type="button" onclick="toggleVolume()" aria-label="শব্দ চালু বা বন্ধ" title="শব্দ চালু/বন্ধ (Space)">
+            <i class="fas fa-volume-mute"></i>
+        </button>
+        <input type="range" id="volumeSlider" min="0" max="100" value="80" aria-label="ভলিউম নিয়ন্ত্রণ" oninput="changeVolume(this.value)">
+        <span id="volumeValue">80%</span>
+    </div>
+
+    <button class="tool-btn" type="button" aria-label="আমাদের সম্পর্কে" title="আমাদের সম্পর্কে" onclick="openModal('about')">
+        <i class="fas fa-info"></i>
+    </button>
+    <button class="tool-btn" type="button" aria-label="যোগাযোগ" title="যোগাযোগ ও বিজ্ঞাপন" onclick="openModal('contact')">
+        <i class="fas fa-phone"></i>
+    </button>
+    <button class="tool-btn" type="button" aria-label="শেয়ার" title="লিংক শেয়ার করুন" onclick="copyLink()">
+        <i class="fas fa-share-alt"></i>
+    </button>
+    <button class="tool-btn" type="button" aria-label="স্ক্রিন ঘোরান" title="স্ক্রিন ঘোরান" onclick="toggleRotate()">
+        <i class="fas fa-sync"></i>
+    </button>
+    <button class="tool-btn" type="button" aria-label="ফুলস্ক্রিন" title="ফুলস্ক্রিন (F)" onclick="toggleFS()">
+        <i class="fas fa-expand"></i>
+    </button>
+</div>
+
+<!-- নিজস্ব ভিডিও প্লেয়ার -->
+<div class="video-wrapper">
+    <div id="ytPlayer"></div>
+</div>
+
+<!-- নিউজ ফুটার -->
+<div class="news-footer">
+    <div class="clock-container">
+        <span id="clock">00:00:00</span>
+        <span id="date">লোডিং.</span>
+    </div>
+    <div class="main-bar">
+        <div class="label-brk"><i class="fas fa-bolt" style="color:var(--gold);"></i> ব্রেকিং নিউজ</div>
+        <div class="news-flow">
+            <marquee id="newsBar" scrollamount="6">
+                Gaan TV-তে আপনাকে স্বাগতম!
+            </marquee>
+        </div>
+    </div>
+    <div class="sub-bar">
+        <marquee class="sub-marquee" scrollamount="5">
+            ★ Gaan TV • ২৪/৭ সরাসরি বাংলা ইন্টারনেট টেলিভিশন সম্প্রচার • বিজ্ঞাপন ও যেকোনো প্রয়োজনে যোগাযোগ করুন: +8801711-466850 • ইমেইল: webtocraft@gmail.com • Whatsapp: https://Wa.me/@sakibnet★
+        </marquee>
+    </div>
+</div>
+
+<!-- টোস্ট মেসেজ -->
+<div id="toast">লিংক কপি হয়েছে!</div>
+
+<!-- পপআপ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<script>
+/* আলাদা হোস্ট করা JSON ফাইলের URL এখানে বসান */
+const PLAYLIST_JSON_URL = "/.well-known/tv.json";
+
+let player = null;
+let playlist = [];
+let totalTime = 0;
+let currentIdx = -1;
+let playerInitialized = false;
+let syncTimer = null;
+let skipTimer = null;
+let stallTimer = null;
+let tvMuted = true;
+const badVideoIds = new Set();
+let skipAttempts = 0;
+
+function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+function clearPlaybackTimers() {
+    if (skipTimer) {
+        clearTimeout(skipTimer);
+        skipTimer = null;
+    }
+    if (stallTimer) {
+        clearTimeout(stallTimer);
+        stallTimer = null;
+    }
+}
+
+function loadYouTubeAPI() {
+    if (document.getElementById('youtube-iframe-api')) return;
+    const tag = document.createElement('script');
+    tag.id = 'youtube-iframe-api';
+    tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+}
+
+window.onYouTubeIframeAPIReady = function() {
+    if (playlist.length > 0) {
+        initPlayer();
+    }
+};
+
+function buildPlaylistFromConfig(cfg) {
+    const skipStart = Math.max(0, parseInt(cfg.skipStart, 10) || 0);
+    const skipEnd = Math.max(0, parseInt(cfg.skipEnd, 10) || 0);
+    const videos = Array.isArray(cfg.videos) ? cfg.videos : [];
+
+    playlist = [];
+    totalTime = 0;
+    badVideoIds.clear();
+
+    videos.forEach(function(item) {
+        if (!item || !item.id) return;
+        const id = String(item.id).trim();
+        const dur = parseInt(item.duration, 10) || 0;
+        if (!id || dur <= 0) return;
+
+        const playableDuration = dur - skipStart - skipEnd;
+        if (playableDuration <= 0) return;
+
+        playlist.push({
+            id: id,
+            start: skipStart,
+            duration: playableDuration
+        });
+        totalTime += playableDuration;
+    });
+}
+
+async function loadData() {
+    const status = document.getElementById('playerStatus');
+    try {
+        const res = await fetch(PLAYLIST_JSON_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error('JSON fetch failed');
+        const cfg = await res.json();
+        buildPlaylistFromConfig(cfg);
+
+        if (playlist.length > 0) {
+            status.textContent = 'Ready! Click the Play button to start.';
+            if (window.YT && window.YT.Player) {
+                initPlayer();
+            }
+        } else {
+            status.textContent = 'Not Found Stream';
+        }
+    } catch (error) {
+        buildPlaylistFromConfig({
+            skipStart: 5,
+            skipEnd: 20,
+            videos: [{ id: 'dQw4w9WgXcQ', duration: 212 }]
+        });
+        status.textContent = 'Server Problem';
+        if (window.YT && window.YT.Player) {
+            initPlayer();
+        }
+    }
+}
+
+function getNextPlayableIndex(preferredIndex) {
+    if (!playlist.length) return -1;
+    const start = ((preferredIndex % playlist.length) + playlist.length) % playlist.length;
+
+    for (let offset = 0; offset < playlist.length; offset++) {
+        const idx = (start + offset) % playlist.length;
+        if (!badVideoIds.has(playlist[idx].id)) {
+            return idx;
+        }
+    }
+
+    // সব ভিডিও ব্লক হয়ে গেলে লিস্ট রিসেট করে আবার চেষ্টা
+    badVideoIds.clear();
+    return start;
+}
+
+function getSync(forceNextIndex) {
+    if (!playlist.length || totalTime <= 0) return { index: 0, seek: 5 };
+
+    if (typeof forceNextIndex === 'number') {
+        const idx = getNextPlayableIndex(forceNextIndex);
+        return { index: idx, seek: playlist[idx].start };
+    }
+
+    const now = Math.floor(Date.now() / 1000);
+    let elapsed = now % totalTime;
+    let cumulative = 0;
+    let targetIndex = 0;
+    let targetSeek = playlist[0].start;
+
+    for (let i = 0; i < playlist.length; i++) {
+        if (elapsed < cumulative + playlist[i].duration) {
+            targetIndex = i;
+            targetSeek = playlist[i].start + (elapsed - cumulative);
+            break;
+        }
+        cumulative += playlist[i].duration;
+    }
+
+    if (badVideoIds.has(playlist[targetIndex].id)) {
+        const nextIdx = getNextPlayableIndex(targetIndex + 1);
+        return { index: nextIdx, seek: playlist[nextIdx].start };
+    }
+
+    return { index: targetIndex, seek: targetSeek };
+}
+
+function armStallWatchdog(expectedVideoId, timeoutMs) {
+    if (stallTimer) clearTimeout(stallTimer);
+    stallTimer = setTimeout(function() {
+        if (!player || typeof player.getPlayerState !== 'function') return;
+        const currentItem = playlist[currentIdx];
+        if (!currentItem || currentItem.id !== expectedVideoId) return;
+
+        const state = player.getPlayerState();
+        // -1: unstarted, 3: buffering, 5: video cued
+        if (state !== YT.PlayerState.PLAYING) {
+            skipCurrentVideo('প্লে হচ্ছে না / এম্বেড ব্লক — স্কিপ করা হচ্ছে...');
+        }
+    }, timeoutMs || 8500);
+}
+
+function skipCurrentVideo(reasonMsg) {
+    if (!playlist.length) return;
+    clearPlaybackTimers();
+
+    const failedItem = playlist[currentIdx];
+    if (failedItem && failedItem.id) {
+        badVideoIds.add(failedItem.id);
+    }
+
+    skipAttempts += 1;
+    if (skipAttempts > playlist.length * 2) {
+        badVideoIds.clear();
+        skipAttempts = 0;
+    }
+
+    const nextIdx = getNextPlayableIndex((currentIdx >= 0 ? currentIdx : 0) + 1);
+    currentIdx = nextIdx;
+
+    if (reasonMsg) {
+        document.getElementById('playerStatus').textContent = reasonMsg;
+        if (document.getElementById('playOverlay').style.display === 'none') {
+            showToast('ভিডিও স্কিপ করা হয়েছে');
+        }
+    }
+
+    if (player && typeof player.loadVideoById === 'function') {
+        const item = playlist[nextIdx];
+        player.loadVideoById({
+            videoId: item.id,
+            startSeconds: Math.max(0, Math.floor(item.start))
+        });
+        applyAudioState();
+        armStallWatchdog(item.id, 8500);
+    }
+}
+
+function applyAudioState() {
+    if (!player) return;
+    const slider = document.getElementById('volumeSlider');
+    const vol = Number(slider && slider.value) || 80;
+    if (tvMuted) {
+        if (typeof player.mute === 'function') player.mute();
+    } else {
+        if (typeof player.setVolume === 'function') player.setVolume(vol);
+        if (typeof player.unMute === 'function') player.unMute();
+    }
+}
+
+function initPlayer() {
+    if (playerInitialized || !playlist.length || !window.YT || !window.YT.Player) return;
+    playerInitialized = true;
+
+    const s = getSync();
+    currentIdx = s.index;
+
+    player = new YT.Player('ytPlayer', {
+        width: '100%',
+        height: '100%',
+        videoId: playlist[s.index].id,
+        playerVars: {
+            autoplay: 1,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            iv_load_policy: 3,
+            modestbranding: 1,
+            mute: 1,
+            rel: 0,
+            playsinline: 1,
+            enablejsapi: 1,
+            start: Math.max(0, Math.floor(s.seek))
+        },
+        events: {
+            onReady: function(event) {
+                event.target.mute();
+                event.target.playVideo();
+                document.getElementById('playerStatus').textContent = 'Ready! Click the Play button to start';
+                armStallWatchdog(playlist[currentIdx].id, 9000);
+                if (syncTimer) clearInterval(syncTimer);
+                syncTimer = setInterval(checkSync, 1500);
+            },
+            onStateChange: function(event) {
+                if (event.data === YT.PlayerState.PLAYING) {
+                    skipAttempts = 0;
+                    clearPlaybackTimers();
+                    // দীর্ঘক্ষণ unstarted/buffering হলে আবার চেক করার জন্য হালকা গার্ড
+                    const activeId = playlist[currentIdx] && playlist[currentIdx].id;
+                    if (activeId) {
+                        stallTimer = setTimeout(function() {
+                            if (player && typeof player.getPlayerState === 'function') {
+                                const st = player.getPlayerState();
+                                if (st === YT.PlayerState.BUFFERING || st === YT.PlayerState.UNSTARTED) {
+                                    skipCurrentVideo('বাফারিং সমস্যা — পরের ভিডিওতে যাচ্ছে...');
+                                }
+                            }
+                        }, 15000);
+                    }
+                } else if (event.data === YT.PlayerState.ENDED) {
+                    playNext();
+                } else if (event.data === YT.PlayerState.CUED || event.data === YT.PlayerState.UNSTARTED) {
+                    const activeId = playlist[currentIdx] && playlist[currentIdx].id;
+                    if (activeId) armStallWatchdog(activeId, 7500);
+                }
+            },
+            onError: function(event) {
+                // 2, 5, 100, 101, 150 (embed restricted / unavailable / private) -> auto skip
+                skipTimer = setTimeout(function() {
+                    skipCurrentVideo('এম্বেড প্রোটেকশন বা ত্রুটি — অটো স্কিপ হচ্ছে...');
+                }, 400);
+            }
+        }
+    });
+}
+
+function checkSync() {
+    if (!player || !playlist.length) return;
+    const s = getSync();
+    if (s.index !== currentIdx && !badVideoIds.has(playlist[currentIdx].id)) {
+        playNext();
+    }
+}
+
+function playNext() {
+    if (!player || !playlist.length) return;
+    clearPlaybackTimers();
+    const s = getSync();
+    currentIdx = s.index;
+    player.loadVideoById({
+        videoId: playlist[s.index].id,
+        startSeconds: Math.max(0, Math.floor(s.seek))
+    });
+    applyAudioState();
+    armStallWatchdog(playlist[s.index].id, 8500);
+}
+
+function powerOn() {
+    const overlay = document.getElementById('playOverlay');
+    const slider = document.getElementById('volumeSlider');
+    const vol = Number(slider.value) || 80;
+
+    if (player && typeof player.playVideo === 'function') {
+        player.setVolume(vol);
+        player.unMute();
+        player.playVideo();
+        tvMuted = false;
+        updateVolumeIcon();
+        armStallWatchdog(playlist[currentIdx] && playlist[currentIdx].id, 8500);
+        overlay.style.opacity = '0';
+        setTimeout(() => { overlay.style.display = 'none'; }, 500);
+    } else {
+        const status = document.getElementById('playerStatus');
+        status.textContent = 'চালু করা হচ্ছে...';
+        setTimeout(() => {
+            if (player && typeof player.playVideo === 'function') {
+                player.setVolume(vol);
+                player.unMute();
+                player.playVideo();
+                tvMuted = false;
+                updateVolumeIcon();
+                overlay.style.opacity = '0';
+                setTimeout(() => { overlay.style.display = 'none'; }, 500);
+            }
+        }, 500);
+    }
+}
+
+function updateClock() {
+    const now = new Date();
+    document.getElementById('clock').innerText = now.toLocaleTimeString('en-US', { hour12: true });
+    document.getElementById('date').innerText = now.toLocaleDateString('bn-BD', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    });
+}
+
+async function fetchRSS() {
+    const newsBar = document.getElementById('newsBar');
+    if (!newsBar) return;
+    try {
+        const feedUrl = 'https://www.prothomalo.com/feed/';
+        const apiUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feedUrl);
+        const res = await fetch(apiUrl);
+        const data = await res.json();
+
+        if (data && Array.isArray(data.items) && data.items.length) {
+            const titles = data.items.map(item => ' &nbsp;●&nbsp; ' + item.title).join(' &nbsp;&nbsp;&nbsp; ');
+            newsBar.innerHTML = 'Gaan TV সর্বশেষ সংবাদ: ' + titles;
+        } else {
+            newsBar.textContent = 'Gaan TV-তে আপনাকে স্বাগতম!';
+        }
+    } catch (error) {
+        newsBar.textContent = 'Gaan TV • সর্বশেষ সংবাদ ও বিনোদন পেতে আমাদের সঙ্গে থাকুন।';
+    }
+}
+
+function openModal(type) {
+    const content = {
+        about: '<h2><i class="fas fa-tv"></i> আমাদের সম্পর্কে</h2>' +
+               '<p><strong>Gaan TV</strong> একটি আধুনিক ২৪/৭ বাংলা ইন্টারনেট টেলিভিশন প্ল্যাটফর্ম।<br>' +
+               'সর্বশেষ সংবাদ, বিনোদন ও নিজস্ব সম্প্রচার নিরবচ্ছিন্নভাবে উপভোগ করুন পৃথিবীর যেকোনো প্রান্ত থেকে।</p>' +
+               '<div class="info-badge"><i class="fas fa-globe"></i> gaantv.web.app</div>',
+        contact: '<h2><i class="fas fa-headset"></i> যোগাযোগ ও বিজ্ঞাপন</h2>' +
+                 '<p>আপনার প্রতিষ্ঠান বা পণ্যের বিজ্ঞাপন প্রচার এবং যেকোনো তথ্যের জন্য আমাদের সাথে যোগাযোগ করুন:</p>' +
+                 '<div class="info-badge"><i class="fas fa-phone-alt"></i> +8801711-466850</div><br>' +
+                 '<div class="info-badge"><i class="fas fa-envelope"></i> <a href="mailto:webtocraft@gmail.com">webtocraft@gmail.com</a></div>'
+    };
+    document.getElementById('modalContent').innerHTML = content[type] || '';
+    document.getElementById('modalOverlay').style.display = 'flex';
+}
+function closeModal() {
+    document.getElementById('modalOverlay').style.display = 'none';
+}
+
+function toggleRotate() {
+    document.body.classList.toggle('rotate-active');
+}
+
+async function toggleFS() {
+    try {
+        if (!document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+        } else {
+            await document.exitFullscreen();
+        }
+    } catch (error) {}
+}
+
+async function copyLink() {
+    try {
+        await navigator.clipboard.writeText(window.location.href);
+        showToast('লিংক কপি হয়েছে! এখন শেয়ার করুন।');
+    } catch (error) {
+        window.prompt('এই লিংকটি কপি করুন:', window.location.href);
+    }
+}
+
+function updateVolumeIcon() {
+    const btn = document.getElementById('volumeBtn');
+    if (!btn) return;
+    btn.innerHTML = tvMuted ? '<i class="fas fa-volume-mute"></i>' : '<i class="fas fa-volume-up"></i>';
+    btn.setAttribute('aria-label', tvMuted ? 'শব্দ চালু করুন' : 'শব্দ বন্ধ করুন');
+}
+
+function toggleVolume() {
+    if (!player || typeof player.unMute !== 'function') return;
+    const slider = document.getElementById('volumeSlider');
+    const valueText = document.getElementById('volumeValue');
+
+    if (tvMuted) {
+        let volume = Number(slider.value);
+        if (volume <= 0) {
+            volume = 80;
+            slider.value = 80;
+        }
+        player.setVolume(volume);
+        player.unMute();
+        tvMuted = false;
+        showToast('শব্দ চালু হয়েছে (' + volume + '%)');
+    } else {
+        player.mute();
+        tvMuted = true;
+        showToast('শব্দ বন্ধ করা হয়েছে');
+    }
+    if (valueText) valueText.textContent = slider.value + '%';
+    updateVolumeIcon();
+}
+
+function changeVolume(value) {
+    const volume = Math.max(0, Math.min(100, Number(value)));
+    const valueText = document.getElementById('volumeValue');
+
+    if (valueText) valueText.textContent = volume + '%';
+    if (!player || typeof player.setVolume !== 'function') return;
+    player.setVolume(volume);
+
+    if (volume === 0) {
+        player.mute();
+        tvMuted = true;
+    } else {
+        player.unMute();
+        tvMuted = false;
+    }
+    updateVolumeIcon();
+}
+
+document.addEventListener('keydown', function(e) {
+    if (e.code === 'Space') {
+        e.preventDefault();
+        if (document.getElementById('playOverlay').style.display !== 'none') {
+            powerOn();
+        } else {
+            toggleVolume();
+        }
+    } else if (e.key === 'f' || e.key === 'F') {
+        toggleFS();
+    } else if (e.key === 'Escape') {
+        closeModal();
+    }
+});
+
+document.addEventListener('DOMContentLoaded', function() {
+    updateClock();
+    fetchRSS();
+    loadData();
+    loadYouTubeAPI();
+
+    setInterval(updateClock, 1000);
+    setInterval(fetchRSS, 180000);
+});
+</script>
+</body>
+</html>
