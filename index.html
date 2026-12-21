@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BANGLA TV | বাংলা ইন্টারনেট ভিত্তিক লাইভ টিভি চ্যানেল- বাংলা টিভি</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BANGLA TV | বাংলা ইন্টারনেট ভিত্তিক লাইভ টিভি চ্যানেল- বাংলা টিভি</title>
 <meta name="description" content="বাংলা টিভি-BANGLA TV অনলাইন টেলিভিশন। দেখুন নিজস্ব সম্প্রচার ও লাইভ প্রোগ্রাম।">
 <meta name="keywords" content="বাংলা টিভি, BANGLA TV, Bangladesh Online TV, Live TV">
 <meta name="author" content="বাংলা টিভি / BANGLA TV">
@@ -25,90 +25,332 @@
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
-<link rel="stylesheet" href="Style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://banglatv.web.app/#website",
+      "url": "https://banglatv.web.app/",
+      "name": "BANGLA TV",
+      "description": "নব্বইয়ের দশকের ক্লাসিক গান ও বিনোদন ভিত্তিক বাংলাদেশী ইন্টারনেট টেলিভিশন চ্যানেল।",
+      "inLanguage": "bn",
+      "publisher": {
+        "@id": "https://banglatv.web.app/#person"
+      }
+    },
+    {
+      "@type": "TelevisionStation",
+      "@id": "https://banglatv.web.app/#tvstation",
+      "name": "BANGLA TV",
+      "url": "https://banglatv.web.app/",
+      "description": "BANGLA TV হলো বাংলাদেশের একটি অনলাইন ইন্টারনেট টেলিভিশন চ্যানেল, যা সম্পূর্ণ নব্বইয়ের দশকের (90s) ক্লাসিক গান, নাটক ও নস্টালজিক বিনোদন প্রচার করে।",
+      "genre": "Retro Entertainment, 90s Music, Internet TV",
+      "areaServed": "Bangladesh",
+      "founder": {
+        "@id": "https://banglatv.web.app/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://banglatv.web.app/#person",
+      "name": "Sakib",
+      "email": "saakib.com@gmail.com",
+      "url": "https://banglatv.web.app/",
+      "sameAs": [
+        "https://fb.com/saakib.info",
+        "https://wa.me/sakibnet"
+      ],
+      "jobTitle": "Web Developer & Founder"
+    }
+  ]
+}
+</script>
 
-<meta name='google-adsense-platform-account' content='ca-host-pub-1556223355139109'/>
-<meta name='google-adsense-platform-domain' content='blogspot.com'/>
+    <style>
+
+        :root {
+            --red: #ff1e27;
+            --red-dark: #b30007;
+            --blue-navy: #061224;
+            --blue-light: #0d2547;
+            --accent: #00f2ff;
+            --gold: #ffcc00;
+            --gold-dark: #e6a800;
+            --glass: rgba(10, 15, 28, 0.78);
+            --border-glass: rgba(255,255,255,0.18);
+        }
+        * { box-sizing: border-box; }
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background: #000; overflow: hidden; color: #fff;
+            font-family: 'SolaimanLipi', Arial, sans-serif;
+            user-select: none;
+        }
+        .video-wrapper {
+            position: fixed; inset: 0; z-index: 1;
+            pointer-events: none; overflow: hidden; background: #000;
+        }
+        #ytPlayer {
+            position: absolute; width: 100vw; height: 100vh;
+            left: 0; top: 0; transform: scale(1.15);
+            transform-origin: center center;
+        }
+        #playOverlay {
+            position: fixed; inset: 0; z-index: 100000;
+            background: radial-gradient(circle at center, rgba(13,37,71,.9), rgba(0,0,0,.97));
+            display: flex; flex-direction: column; align-items: center;
+            justify-content: center; cursor: pointer; text-align: center;
+            padding: 20px; transition: opacity .5s ease;
+        }
+        .play-btn {
+            width: 100px; height: 100px;
+            background: linear-gradient(135deg,var(--red),var(--red-dark));
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 38px; color: #fff;
+            border: 4px solid rgba(255,255,255,.92); position: relative;
+            z-index: 2; box-shadow: 0 0 35px rgba(255,30,39,.6);
+        }
+        .play-btn::before, .play-btn::after {
+            content: ''; position: absolute; border: 2px solid var(--red);
+            width: 100%; height: 100%; border-radius: 50%; z-index: -1;
+            animation: ripple 2s linear infinite;
+        }
+        .play-btn::after { animation-delay: 1s; }
+        @keyframes ripple {
+            0% { transform: scale(1); opacity: .9; }
+            100% { transform: scale(2.6); opacity: 0; }
+        }
+        #playerStatus {
+            max-width: 480px; line-height: 1.6; font-size: 16px;
+            color: var(--accent); margin-top: 12px;
+            background: rgba(0,0,0,.45); padding: 6px 16px;
+            border-radius: 20px; border: 1px solid rgba(0,242,255,.3);
+        }
+        .header-left {
+            position: fixed; top: 18px; left: 20px; z-index: 1500;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .logo-main {
+            display: block; height: 120px; width: auto; max-width: 210px;
+            object-fit: contain; filter: drop-shadow(0 6px 15px rgba(0,0,0,.85));
+        }
+        .live-tag {
+            background: linear-gradient(90deg,var(--red),var(--red-dark));
+            padding: 4px 12px; border-radius: 5px; font-size: 13px;
+            font-weight: bold; letter-spacing: 1px; white-space: nowrap;
+            box-shadow: 0 0 12px rgba(255,30,39,.7);
+        }
+        .top-tools {
+            position: fixed; right: 20px; top: 20px; z-index: 10000;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .tool-btn {
+            background: var(--glass); color: #fff; width: 34px; height: 34px;
+            border-radius: 8px; border: 1px solid var(--border-glass);
+            cursor: pointer; backdrop-filter: blur(12px);
+            display: flex; align-items: center; justify-content: center;
+            transition: all .25s ease; font-size: 14px;
+        }
+        .tool-btn:hover {
+            background: linear-gradient(135deg,var(--red),var(--red-dark));
+            border-color: #fff; transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255,30,39,.4);
+        }
+        .volume-control {
+            display: flex; align-items: center; gap: 8px;
+            padding: 3px 10px 3px 3px; background: var(--glass);
+            border: 1px solid var(--border-glass); border-radius: 8px;
+            backdrop-filter: blur(12px);
+        }
+        .volume-control .tool-btn {
+            width: 28px; height: 28px; border: none; background: transparent;
+        }
+        .volume-control .tool-btn:hover {
+            background: rgba(255,255,255,.15); transform: none; box-shadow: none;
+        }
+        #volumeSlider { width: 90px; height: 4px; accent-color: var(--accent); cursor: pointer; }
+        #volumeValue {
+            min-width: 34px; color: var(--accent); font-size: 12px;
+            font-family: 'Orbitron',sans-serif; text-align: right;
+        }
+        .news-footer {
+            position: fixed; bottom: 0; left: 0; width: 100%; z-index: 1000;
+            box-shadow: 0 -4px 25px rgba(0,0,0,.7);
+        }
+        .clock-container {
+            position: absolute; bottom: 88px; right: 0;
+            background: linear-gradient(135deg,rgba(6,18,36,.92),rgba(0,0,0,.88));
+            padding: 6px 25px 6px 20px; border-right: 6px solid var(--red);
+            border-top: 1px solid var(--border-glass);
+            border-left: 1px solid var(--border-glass); text-align: right;
+            backdrop-filter: blur(10px); border-radius: 16px 0 0 0;
+        }
+        #clock {
+            font-family: 'Orbitron',sans-serif; font-size: 22px;
+            font-weight: 800; color: var(--accent); display: block;
+            text-shadow: 0 0 10px rgba(0,242,255,.4);
+        }
+        #date { font-size: 13px; color: #e2e8f0; letter-spacing: .5px; }
+        .main-bar {
+            display: flex; height: 58px;
+            background: linear-gradient(90deg,var(--blue-navy),var(--blue-light),var(--blue-navy));
+            border-top: 2px solid var(--gold); align-items: center;
+            overflow: hidden; width: 100%;
+        }
+        .label-brk {
+            background: linear-gradient(135deg,var(--red),var(--red-dark));
+            color: #fff; padding: 0 22px; height: 100%;
+            display: flex; align-items: center; font-weight: 700;
+            font-size: 22px; z-index: 10; white-space: nowrap;
+            flex-shrink: 0; box-shadow: 4px 0 15px rgba(0,0,0,.4);
+        }
+        .news-flow {
+            flex: 1; min-width: 0; overflow: hidden;
+            display: flex; align-items: center; white-space: nowrap;
+        }
+        #newsBar {
+            font-size: 22px; font-weight: 600; color: #fff;
+            width: 100%; white-space: nowrap; letter-spacing: .3px;
+        }
+        .sub-bar {
+            height: 30px;
+            background: linear-gradient(90deg,var(--gold-dark),var(--gold),var(--gold-dark));
+            overflow: hidden; display: flex; align-items: center; width: 100%;
+        }
+        .sub-marquee {
+            width: 100%; font-size: 16px; color: #061224;
+            font-weight: 700; white-space: nowrap;
+        }
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(0,0,0,.75);
+            display: none; align-items: center; justify-content: center;
+            z-index: 200000; backdrop-filter: blur(8px); padding: 15px;
+        }
+        .modal-box {
+            background: linear-gradient(145deg,#0d1b2a,#1b263b);
+            border: 2px solid var(--red); padding: 35px 28px;
+            border-radius: 18px; width: 100%; max-width: 460px;
+            text-align: center; color: #fff; position: relative;
+            box-shadow: 0 25px 60px rgba(0,0,0,.7),0 0 20px rgba(255,30,39,.2);
+        }
+        .modal-box h2 {
+            color: var(--gold); margin-bottom: 16px; font-size: 26px;
+            border-bottom: 1px solid rgba(255,255,255,.15); padding-bottom: 10px;
+        }
+        .modal-box p { font-size: 17px; line-height: 1.75; color: #e2e8f0; }
+        .modal-box a { color: var(--accent); text-decoration: none; }
+        .info-badge {
+            display: inline-block; background: rgba(0,242,255,.12);
+            border: 1px solid rgba(0,242,255,.35); color: var(--accent);
+            padding: 6px 14px; border-radius: 8px; margin-top: 12px; font-size: 15px;
+        }
+        .close-btn {
+            position: absolute; top: 10px; right: 16px; font-size: 28px;
+            cursor: pointer; color: #cbd5e1;
+        }
+        #toast {
+            position: fixed; bottom: 110px; left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: linear-gradient(135deg,#00c853,#007e33); color: #fff;
+            padding: 10px 22px; border-radius: 25px; font-size: 15px;
+            z-index: 300000; opacity: 0; pointer-events: none;
+            transition: all .3s ease; box-shadow: 0 6px 20px rgba(0,0,0,.4);
+        }
+        #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+        @media (max-width: 768px) {
+            .header-left { top: 10px; left: 8px; gap: 6px; }
+            .logo-main { height: 68px; max-width: 110px; }
+            .live-tag { font-size: 10px; padding: 2px 7px; }
+            .top-tools { top: 12px; right: 8px; gap: 5px; }
+            .tool-btn { width: 30px; height: 30px; font-size: 12px; }
+            .volume-control { gap: 4px; padding: 2px 6px 2px 2px; }
+            #volumeSlider { width: 55px; }
+            #volumeValue { min-width: 28px; font-size: 10px; }
+            #ytPlayer { transform: scale(1.05); }
+            .clock-container { bottom: 78px; padding: 4px 14px; }
+            #clock { font-size: 17px; }
+            #date { font-size: 11px; }
+            .main-bar { height: 50px; }
+            #newsBar { font-size: 18px; }
+            .label-brk { font-size: 16px; padding: 0 10px; }
+            .sub-bar { height: 28px; }
+            .sub-marquee { font-size: 14px; }
+        }
+        body.rotate-active {
+            transform: rotate(90deg); transform-origin: center center;
+            width: 100vh; height: 100vw; position: fixed;
+            top: 50%; left: 50%; translate: -50% -50%;
+        }
+
+        /* বাংলা লেখার জন্য আগের BANGLA TV-এর SolaimanLipi ফন্ট সব UI-তে */
+        body, html, button, input, select, textarea, option, marquee,
+        h1, h2, h3, h4, h5, h6, p, a, span, div, label {
+            font-family: 'SolaimanLipi', Arial, sans-serif;
+        }
+        #clock, #volumeValue,
+        #playOverlay h2 {
+            font-family: 'Orbitron', 'SolaimanLipi', sans-serif;
+        }
+    </style>
 </head>
 <body>
 
-<!-- প্লে ওভারলে -->
 <div id="playOverlay" onclick="powerOn()">
-    <div class="play-btn">
-        <i class="fas fa-play"></i>
-    </div>
+    <div class="play-btn"><i class="fas fa-play"></i></div>
     <h2 style="margin-top:25px; letter-spacing:3px; font-family:'Orbitron',sans-serif; font-size:28px; color:#fff;">
         BANGLA <span style="color:var(--red);">TV</span>
     </h2>
-    <p style="opacity:0.9; margin-top:8px; font-size:18px; color:#e2e8f0;">
-        লাইভ সম্প্রচার দেখতে Play বাটনে ক্লিক করুন
-    </p>
-    <p id="playerStatus">লাইভ টিভি সংযোগ হচ্ছে...</p>
+    <p style="opacity: 0.9; margin-top: 10px; color:#e2e8f0;">Press Any Key Or Click Play Button</p>
+    <p id="playerStatus">Server connecting</p>
 </div>
 
-<!-- লোগো ও লাইভ -->
 <div class="header-left">
-    <img class="logo-main" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjqndGU4epokW530kmcDdCnwdMGKzP6aFUhK8KNUanDq5Or-4QpuGYVdIInWkgUqGJ1L72kshpVHdqcBLv9ydNX80D8gkKyDPQF7cYOxFr7ws_lzsUBKTzgfw1T96fVX2TGtW0UHTdck5PKR_1Zx3zz5cQxjjn7ZhvPbS0gvFCOQcUIizYUrqTErqhRMwCm/s1600/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%9F%E0%A6%BF%E0%A6%AD%E0%A6%BF%20%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%AE%E0%A7%87%E0%A6%B6%E0%A6%A8%20storyboard.gif" alt="BANGLA TV Logo">
-    <div class="live-tag"><span class="live-dot"></span> LIVE</div>
+    <img class="logo-main" alt="BANGLA TV Logo" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjqndGU4epokW530kmcDdCnwdMGKzP6aFUhK8KNUanDq5Or-4QpuGYVdIInWkgUqGJ1L72kshpVHdqcBLv9ydNX80D8gkKyDPQF7cYOxFr7ws_lzsUBKTzgfw1T96fVX2TGtW0UHTdck5PKR_1Zx3zz5cQxjjn7ZhvPbS0gvFCOQcUIizYUrqTErqhRMwCm/s1600/%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%20%E0%A6%9F%E0%A6%BF%E0%A6%AD%E0%A6%BF%20%E0%A6%B2%E0%A7%8B%E0%A6%97%E0%A7%8B%20%E0%A6%85%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%A8%E0%A6%BF%E0%A6%AE%E0%A7%87%E0%A6%B6%E0%A6%A8%20storyboard.gif">
+    <div class="live-tag">LIVE</div>
 </div>
 
-<!-- টুলস -->
-<div class="top-tools">  
-    <div class="volume-control">
-        <button class="tool-btn" id="volumeBtn" type="button" onclick="toggleVolume()" aria-label="শব্দ চালু বা বন্ধ" title="শব্দ চালু/বন্ধ (Space)">
-            <i class="fas fa-volume-mute"></i>
-        </button>
-        <input type="range" id="volumeSlider" min="0" max="100" value="80" aria-label="ভলিউম নিয়ন্ত্রণ" oninput="changeVolume(this.value)">
-        <span id="volumeValue">80%</span>
-    </div>
-
-    <button class="tool-btn" type="button" aria-label="আমাদের সম্পর্কে" title="আমাদের সম্পর্কে" onclick="openModal('about')">
-        <i class="fas fa-info"></i>
-    </button>
-    <button class="tool-btn" type="button" aria-label="যোগাযোগ" title="যোগাযোগ ও বিজ্ঞাপন" onclick="openModal('contact')">
-        <i class="fas fa-phone"></i>
-    </button>
-    <button class="tool-btn" type="button" aria-label="শেয়ার" title="লিংক শেয়ার করুন" onclick="copyLink()">
-        <i class="fas fa-share-alt"></i>
-    </button>
-    <button class="tool-btn" type="button" aria-label="স্ক্রিন ঘোরান" title="স্ক্রিন ঘোরান" onclick="toggleRotate()">
-        <i class="fas fa-sync"></i>
-    </button>
-    <button class="tool-btn" type="button" aria-label="ফুলস্ক্রিন" title="ফুলস্ক্রিন (F)" onclick="toggleFS()">
-        <i class="fas fa-expand"></i>
-    </button>
+<div class="top-tools">
+        <div class="volume-control">
+            <button class="tool-btn" id="volumeBtn" type="button" onclick="toggleVolume()" aria-label="শব্দ চালু বা বন্ধ" title="শব্দ চালু/বন্ধ">
+                <i class="fas fa-volume-mute"></i>
+            </button>
+            <input type="range" id="volumeSlider" min="0" max="100" value="80" aria-label="ভলিউম নিয়ন্ত্রণ" oninput="changeVolume(this.value)">
+            <span id="volumeValue">80%</span>
+        </div>
+    <button class="tool-btn" onclick="openModal('about'); powerOn()"><i class="fas fa-info"></i></button>
+    <button class="tool-btn" onclick="openModal('contact'); powerOn()"><i class="fas fa-phone"></i></button>
+    <button class="tool-btn" onclick="copyLink(); powerOn()"><i class="fas fa-share-alt"></i></button>
+    <button class="tool-btn" onclick="toggleRotate(); powerOn()"><i class="fas fa-sync"></i></button>
+    <button class="tool-btn" onclick="toggleFS(); powerOn()"><i class="fas fa-expand"></i></button>
 </div>
 
-<!-- নিজস্ব ভিডিও প্লেয়ার -->
 <div class="video-wrapper">
     <div id="ytPlayer"></div>
 </div>
 
-<!-- নিউজ ফুটার -->
 <div class="news-footer">
     <div class="clock-container">
         <span id="clock">00:00:00</span>
-        <span id="date">লোডিং.</span>
+        <span id="date">LOADING...</span>
     </div>
+
     <div class="main-bar">
         <div class="label-brk"><i class="fas fa-bolt" style="color:var(--gold);"></i> ব্রেকিং নিউজ</div>
         <div class="news-flow">
-            <marquee id="newsBar" scrollamount="6">
-                BANGLA TV-তে আপনাকে স্বাগতম!
-            </marquee>
+            <marquee id="newsBar" scrollamount="6">• BANGLA TV তে আপনাকে স্বাগতম! </marquee>
         </div>
     </div>
+    
     <div class="sub-bar">
-        <marquee class="sub-marquee" scrollamount="5">
-            ★ BANGLA TV • ২৪/৭ সরাসরি বাংলা ইন্টারনেট টেলিভিশন সম্প্রচার • বিজ্ঞাপন ও যেকোনো প্রয়োজনে যোগাযোগ করুন: +8801711-466850 • ইমেইল: webtocraft@gmail.com • Whatsapp: https://Wa.me/@sakibnet★
+        <marquee class="sub-marquee" scrollamount="5">★ BANGLA TV • ২৪/৭ সরাসরি বাংলা ইন্টারনেট টেলিভিশন সম্প্রচার • বিজ্ঞাপন ও যেকোনো প্রয়োজনে যোগাযোগ করুন: +8801711-466850 • ইমেইল: webtocraft@gmail.com • Whatsapp: https://Wa.me/@sakibnet ★
         </marquee>
     </div>
 </div>
-
-<!-- টোস্ট মেসেজ -->
 <div id="toast">লিংক কপি হয়েছে!</div>
 
-<!-- পপআপ -->
 <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
     <div class="modal-box" onclick="event.stopPropagation()">
         <span class="close-btn" onclick="closeModal()">&times;</span>
@@ -116,6 +358,403 @@
     </div>
 </div>
 
-<script src="script.js" defer></script>
+<script>
+    const API = "https://script.google.com/macros/s/AKfycbxSVTIrZjkynQHU4MCLo-5X9CU463nq9sKIopDO0Q9o3nu0v3uwGLhbOlchyTAFHdRV/exec";
+
+    let player = null;
+    let playlist = [];
+    let totalTime = 0;
+    let currentIdx = -1;
+    let playerInitialized = false;
+    let syncTimer = null;
+    let skipTimer = null;
+    let stallTimer = null;
+    let tvMuted = true;
+    let skipAttempts = 0;
+    const badVideoIds = new Set();
+
+    function showToast(message) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function setStatus(message) {
+        const status = document.getElementById('playerStatus');
+        if (status) status.textContent = message;
+    }
+
+    function clearPlaybackTimers() {
+        if (skipTimer) { clearTimeout(skipTimer); skipTimer = null; }
+        if (stallTimer) { clearTimeout(stallTimer); stallTimer = null; }
+    }
+
+    function loadYouTubeAPI() {
+        if (document.getElementById('youtube-iframe-api')) return;
+        const tag = document.createElement('script');
+        tag.id = 'youtube-iframe-api';
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+    }
+
+    window.onYouTubeIframeAPIReady = function() {
+        if (playlist.length > 0) initPlayer();
+    };
+
+    function buildPlaylist(rows) {
+        playlist = [];
+        totalTime = 0;
+        badVideoIds.clear();
+
+        if (!Array.isArray(rows)) throw new Error('প্লেলিস্টে tv অ্যারে পাওয়া যায়নি');
+
+        rows.forEach(function(item) {
+            if (!Array.isArray(item) || !item[0]) return;
+            const id = String(item[0]).trim();
+            const duration = Math.max(0, parseInt(item[1], 10) || 0);
+            const skipParts = String(item[2] || '0-0').split('-').map(v => Math.max(0, parseInt(v, 10) || 0));
+            const start = skipParts[0] || 0;
+            const end = skipParts[1] || 0;
+            const playableDuration = duration - start - end;
+
+            if (!id || duration <= 0 || playableDuration <= 0) return;
+            playlist.push({ id: id, start: start, duration: playableDuration });
+            totalTime += playableDuration;
+        });
+
+        if (!playlist.length || totalTime <= 0) {
+            throw new Error('not found');
+        }
+    }
+
+    async function loadData() {
+        setStatus('Server connecting..');
+        try {
+            const response = await fetch(API, { cache: 'no-store' });
+            if (!response.ok) throw new Error('Playlist server returned ' + response.status);
+            const data = await response.json();
+            buildPlaylist(data.tv);
+            setStatus('Server connect succesfully!');
+            if (window.YT && window.YT.Player) initPlayer();
+        } catch (error) {
+            console.error('BANGLA TV playlist load error:', error);
+            setStatus('Server connecting');
+        }
+    }
+
+    function getNextPlayableIndex(preferredIndex) {
+        if (!playlist.length) return -1;
+        const start = ((preferredIndex % playlist.length) + playlist.length) % playlist.length;
+        for (let offset = 0; offset < playlist.length; offset++) {
+            const index = (start + offset) % playlist.length;
+            if (!badVideoIds.has(playlist[index].id)) return index;
+        }
+        // সব ভিডিও একবার ব্যর্থ হলে নতুন চক্রে আবার পরীক্ষা করা হবে।
+        badVideoIds.clear();
+        skipAttempts = 0;
+        return start;
+    }
+
+    function getSync(forceNextIndex) {
+        if (!playlist.length || totalTime <= 0) return { index: 0, seek: 0 };
+
+        if (typeof forceNextIndex === 'number') {
+            const index = getNextPlayableIndex(forceNextIndex);
+            return { index: index, seek: playlist[index].start };
+        }
+
+        const now = Math.floor(Date.now() / 1000);
+        const elapsed = now % totalTime;
+        let cumulative = 0;
+
+        for (let i = 0; i < playlist.length; i++) {
+            if (elapsed < cumulative + playlist[i].duration) {
+                if (badVideoIds.has(playlist[i].id)) {
+                    const nextIndex = getNextPlayableIndex(i + 1);
+                    return { index: nextIndex, seek: playlist[nextIndex].start };
+                }
+                return { index: i, seek: playlist[i].start + (elapsed - cumulative) };
+            }
+            cumulative += playlist[i].duration;
+        }
+        return { index: 0, seek: playlist[0].start };
+    }
+
+    function armStallWatchdog(expectedVideoId, timeoutMs) {
+        if (stallTimer) clearTimeout(stallTimer);
+        stallTimer = setTimeout(function() {
+            if (!player || typeof player.getPlayerState !== 'function') return;
+            const active = playlist[currentIdx];
+            if (!active || active.id !== expectedVideoId) return;
+
+            const state = player.getPlayerState();
+            if (state !== YT.PlayerState.PLAYING) {
+                skipCurrentVideo('Server connecting...');
+            }
+        }, timeoutMs || 8500);
+    }
+
+    function skipCurrentVideo(reason) {
+        if (!playlist.length) return;
+        clearPlaybackTimers();
+
+        const failed = playlist[currentIdx];
+        if (failed && failed.id) badVideoIds.add(failed.id);
+
+        skipAttempts++;
+        const nextIndex = getNextPlayableIndex((currentIdx >= 0 ? currentIdx : 0) + 1);
+        currentIdx = nextIndex;
+        setStatus(reason || 'Server connecting...');
+        showToast('Server connecting');
+
+        if (player && typeof player.loadVideoById === 'function') {
+            const next = playlist[nextIndex];
+            player.loadVideoById({
+                videoId: next.id,
+                startSeconds: Math.max(0, Math.floor(next.start))
+            });
+            applyAudioState();
+            armStallWatchdog(next.id, 8500);
+        }
+    }
+
+    function applyAudioState() {
+        if (!player) return;
+        const slider = document.getElementById('volumeSlider');
+        const volume = Number(slider && slider.value);
+        if (tvMuted) {
+            if (typeof player.mute === 'function') player.mute();
+        } else {
+            if (typeof player.setVolume === 'function') player.setVolume(Number.isFinite(volume) ? volume : 80);
+            if (typeof player.unMute === 'function') player.unMute();
+        }
+        updateVolumeIcon();
+    }
+
+    function initPlayer() {
+        if (playerInitialized || !playlist.length || !window.YT || !window.YT.Player) return;
+        playerInitialized = true;
+
+        const sync = getSync();
+        currentIdx = sync.index;
+        player = new YT.Player('ytPlayer', {
+            width: '100%',
+            height: '100%',
+            videoId: playlist[sync.index].id,
+            playerVars: {
+                autoplay: 1, controls: 0, disablekb: 1, fs: 0,
+                iv_load_policy: 3, modestbranding: 1, mute: 1,
+                rel: 0, playsinline: 1, enablejsapi: 1,
+                start: Math.max(0, Math.floor(sync.seek))
+            },
+            events: {
+                onReady: function(event) {
+                    event.target.mute();
+                    event.target.playVideo();
+                    setStatus('BANGLA TV Ready!');
+                    armStallWatchdog(playlist[currentIdx].id, 9000);
+                    if (syncTimer) clearInterval(syncTimer);
+                    syncTimer = setInterval(checkSync, 1500);
+                },
+                onStateChange: function(event) {
+                    if (event.data === YT.PlayerState.PLAYING) {
+                        clearPlaybackTimers();
+                        const activeId = playlist[currentIdx] && playlist[currentIdx].id;
+                        if (activeId) {
+                            stallTimer = setTimeout(function() {
+                                if (!player || typeof player.getPlayerState !== 'function') return;
+                                const state = player.getPlayerState();
+                                if (state === YT.PlayerState.BUFFERING || state === YT.PlayerState.UNSTARTED) {
+                                    skipCurrentVideo('দীর্ঘক্ষণ বাফারিং — পরের ভিডিওতে যাচ্ছে...');
+                                }
+                            }, 15000);
+                        }
+                    } else if (event.data === YT.PlayerState.ENDED) {
+                        playNext();
+                    } else if (event.data === YT.PlayerState.CUED || event.data === YT.PlayerState.UNSTARTED) {
+                        const activeId = playlist[currentIdx] && playlist[currentIdx].id;
+                        if (activeId) armStallWatchdog(activeId, 7500);
+                    }
+                },
+                onError: function(event) {
+                    // YouTube embed restriction/private/unavailable errors (2, 5, 100, 101, 150) auto-skip.
+                    console.warn('YouTube player error:', event.data);
+                    clearPlaybackTimers();
+                    skipTimer = setTimeout(function() {
+                        skipCurrentVideo('এম্বেড প্রোটেকশন বা ভিডিও ত্রুটি — অটো স্কিপ হচ্ছে...');
+                    }, 400);
+                }
+            }
+        });
+    }
+
+    function checkSync() {
+        if (!player || !playlist.length) return;
+        const sync = getSync();
+        if (sync.index !== currentIdx) playNext();
+    }
+
+    function playNext() {
+        if (!player || !playlist.length) return;
+        clearPlaybackTimers();
+        const sync = getSync();
+        currentIdx = sync.index;
+        player.loadVideoById({
+            videoId: playlist[sync.index].id,
+            startSeconds: Math.max(0, Math.floor(sync.seek))
+        });
+        applyAudioState();
+        armStallWatchdog(playlist[sync.index].id, 8500);
+    }
+
+    function powerOn() {
+        const overlay = document.getElementById('playOverlay');
+        if (player && typeof player.playVideo === 'function') {
+            const slider = document.getElementById('volumeSlider');
+            const volume = Number(slider && slider.value);
+            tvMuted = false;
+            if (typeof player.setVolume === 'function') player.setVolume(Number.isFinite(volume) ? volume : 80);
+            if (typeof player.unMute === 'function') player.unMute();
+            player.playVideo();
+            updateVolumeIcon();
+            armStallWatchdog(playlist[currentIdx] && playlist[currentIdx].id, 8500);
+            overlay.style.opacity = '0';
+            setTimeout(() => { overlay.style.display = 'none'; }, 500);
+        } else {
+            setStatus('ভিডিও প্লেয়ার প্রস্তুত হচ্ছে, একটু অপেক্ষা করুন...');
+        }
+    }
+
+    function updateVolumeIcon() {
+        const button = document.getElementById('volumeBtn');
+        const slider = document.getElementById('volumeSlider');
+        if (!button || !slider) return;
+        const icon = button.querySelector('i');
+        if (!icon) return;
+        icon.className = tvMuted || Number(slider.value) === 0 ? 'fas fa-volume-mute' :
+            (Number(slider.value) < 50 ? 'fas fa-volume-low' : 'fas fa-volume-high');
+    }
+
+    function changeVolume(value) {
+        const volume = Math.max(0, Math.min(100, Number(value) || 0));
+        document.getElementById('volumeValue').textContent = volume + '%';
+        tvMuted = volume === 0;
+        if (player) {
+            if (volume === 0) player.mute();
+            else { player.setVolume(volume); player.unMute(); }
+        }
+        updateVolumeIcon();
+    }
+
+    function toggleVolume() {
+        const slider = document.getElementById('volumeSlider');
+        if (!slider) return;
+        if (tvMuted || Number(slider.value) === 0) {
+            slider.value = 80;
+            changeVolume(80);
+        } else {
+            slider.value = 0;
+            changeVolume(0);
+        }
+    }
+
+    function updateClock() {
+        const now = new Date();
+        document.getElementById('clock').innerText =
+            now.toLocaleTimeString('en-US', { hour12: true });
+        document.getElementById('date').innerText =
+            now.toLocaleDateString('bn-BD', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    async function fetchRSS() {
+        const newsBar = document.getElementById('newsBar');
+        if (!newsBar) return;
+        newsBar.textContent = '• আপনারা দেখছেন BANGLA TV — সর্বশেষ সংবাদ লোড হচ্ছে...';
+        try {
+            const feed = 'https://www.prothomalo.com/feed/';
+            const url = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(feed);
+            const response = await fetch(url);
+            if (!response.ok) throw new Error('News feed request failed');
+            const data = await response.json();
+            if (data && Array.isArray(data.items) && data.items.length) {
+                const titles = data.items.map(item => ' • ' + item.title).join('　　 ');
+                newsBar.textContent = '• BANGLA TV-তে আপনাকে স্বাগতম! ব্রেকিং নিউজঃ ' + titles;
+            } else {
+                newsBar.textContent = '• আপনারা দেখছেন BANGLA TV, BANGLA TV-তে আপনাকে স্বাগতম!';
+            }
+        } catch (error) {
+            console.error('News load error:', error);
+            newsBar.textContent = '• আপনারা দেখছেন BANGLA TV, BANGLA TV-তে আপনাকে স্বাগতম!';
+        }
+    }
+
+    function openModal(type) {
+        const data = {
+            about: '<h2><i class="fas fa-tv"></i> আমাদের সম্পর্কে</h2>' +
+                   '<p><strong>BANGLA TV</strong> একটি আধুনিক ২৪/৭ বাংলা ইন্টারনেট টেলিভিশন প্ল্যাটফর্ম।<br>' +
+                   'সর্বশেষ সংবাদ, বিনোদন ও নিজস্ব সম্প্রচার নিরবচ্ছিন্নভাবে উপভোগ করুন পৃথিবীর যেকোনো প্রান্ত থেকে।</p>' +
+                   '<div class="info-badge"><i class="fas fa-globe"></i> BanglaTV.web.app</div>',
+            contact: '<h2><i class="fas fa-headset"></i> যোগাযোগ ও বিজ্ঞাপন</h2>' +
+                     '<p>আপনার প্রতিষ্ঠান বা পণ্যের বিজ্ঞাপন প্রচার এবং যেকোনো তথ্যের জন্য আমাদের সাথে যোগাযোগ করুন:</p>' +
+                     '<div class="info-badge"><i class="fas fa-phone-alt"></i> +8801711-466850</div><br>' +
+                     '<div class="info-badge"><i class="fas fa-envelope"></i> <a href="mailto:webtocraft@gmail.com">webtocraft@gmail.com</a></div>'
+        };
+        const content = document.getElementById('modalContent');
+        const overlay = document.getElementById('modalOverlay');
+        if (content) content.innerHTML = data[type] || '';
+        if (overlay) overlay.style.display = 'flex';
+    }
+
+    function closeModal() {
+        const overlay = document.getElementById('modalOverlay');
+        if (overlay) overlay.style.display = 'none';
+    }
+
+    function toggleRotate() { document.body.classList.toggle('rotate-active'); }
+
+    async function toggleFS() {
+        try {
+            if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+            else await document.exitFullscreen();
+        } catch (error) { console.warn('Fullscreen request failed:', error); }
+    }
+
+    async function copyLink() {
+        try {
+            await navigator.clipboard.writeText(window.location.href);
+            showToast('লিংক কপি হয়েছে!');
+        } catch (error) {
+            window.prompt('এই লিংকটি কপি করুন:', window.location.href);
+        }
+    }
+
+    document.addEventListener('keydown', function(event) {
+        if (['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
+        const overlay = document.getElementById('playOverlay');
+        if (overlay && overlay.style.display !== 'none' && event.key.toLowerCase() !== 'f') {
+            powerOn();
+            return;
+        }
+        if (event.code === 'Space') {
+            event.preventDefault();
+            toggleVolume();
+        } else if (event.key.toLowerCase() === 'f') {
+            toggleFS();
+        }
+    });
+
+    window.addEventListener('DOMContentLoaded', function() {
+        fetchRSS();
+        loadData();
+        updateClock();
+        loadYouTubeAPI();
+    });
+
+    setInterval(updateClock, 1000);
+    setInterval(fetchRSS, 180000);
+</script>
 </body>
 </html>
