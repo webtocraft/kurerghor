@@ -1413,10 +1413,10 @@
         '.foot{margin-top:16px;font-size:10px;color:#64748B;text-align:right;}' +
         '@media print{@page{margin:14mm;}}' +
         '</style></head><body>' +
-        '<div class="hdr"><div><h1>' + escapeHtml(title) + '</h1><p>' + escapeHtml(storeName || 'KutirGhor') + '</p></div>' +
+        '<div class="hdr"><div><h1>' + escapeHtml(title) + '</h1><p>' + escapeHtml(storeName || 'KurerGhor') + '</p></div>' +
         '<div style="text-align:right;font-size:11px;">Generated: ' + escapeHtml(new Date().toLocaleString()) + '<br/>Rows: ' + rows.length + '</div></div>' +
         '<table><thead><tr>' + headHtml + '</tr></thead><tbody>' + bodyHtml + '</tbody></table>' +
-        '<div class="foot">Exported from ' + escapeHtml(storeName || 'KutirGhor') + ' Admin Panel</div>' +
+        '<div class="foot">Exported from ' + escapeHtml(storeName || 'KurerGhor') + ' Admin Panel</div>' +
         '<script>window.onload=function(){window.print();};<\/script></body></html>'
       );
       win.document.close();
@@ -1449,7 +1449,7 @@
         '.trow{display:flex;justify-content:space-between;padding:5px 0;color:#475569;}' +
         '.trow.grand{border-top:2px solid #0B1D3A;margin-top:8px;padding-top:10px;font-size:16px;font-weight:800;color:#0B1D3A;}' +
         '</style></head><body>' +
-        '<div class="top"><div><h1 style="margin:0;font-size:20px;">' + escapeHtml(settings.store_name || 'KutirGhor') + '</h1><p style="margin:4px 0 0;color:#B9CBE4;font-size:12px;">' + escapeHtml(settings.support_email || '') + '</p></div>' +
+        '<div class="top"><div><h1 style="margin:0;font-size:20px;">' + escapeHtml(settings.store_name || 'KurerGhor') + '</h1><p style="margin:4px 0 0;color:#B9CBE4;font-size:12px;">' + escapeHtml(settings.support_email || '') + '</p></div>' +
         '<div style="text-align:right;"><div style="font-size:18px;font-weight:800;color:#EAB854;">INVOICE</div><div>' + escapeHtml(order.orderNumber) + '</div><div style="font-size:11px;color:#B9CBE4;">Status: ' + escapeHtml(order.status) + '</div></div></div>' +
         '<div class="meta"><div><strong>Billed &amp; Shipped To</strong><br/>' + escapeHtml(order.customerName) + '<br/>' + escapeHtml(order.customerEmail) + (order.customerPhone ? '<br/>' + escapeHtml(order.customerPhone) : '') + '<br/>' + escapeHtml(order.shippingAddress) + '</div>' +
         '<div style="text-align:right;"><strong>Order Date</strong><br/>' + escapeHtml(formatDateTime(order.createdAt)) + '<br/><br/><strong>Order Number</strong><br/>' + escapeHtml(order.orderNumber) + '</div></div>' +
@@ -1461,7 +1461,7 @@
         '<div class="trow"><span>Tax</span><span>' + escapeHtml(formatMoney(order.tax, currency)) + '</span></div>' +
         '<div class="trow grand"><span>Total</span><span>' + escapeHtml(formatMoney(order.total, currency)) + '</span></div>' +
         '</div>' +
-        '<p style="margin-top:34px;text-align:center;color:#64748B;font-size:11px;">Thank you for shopping with ' + escapeHtml(settings.store_name || 'KutirGhor') + '!</p>' +
+        '<p style="margin-top:34px;text-align:center;color:#64748B;font-size:11px;">Thank you for shopping with ' + escapeHtml(settings.store_name || 'KurerGhor') + '!</p>' +
         '<script>window.onload=function(){window.print();};<\/script></body></html>'
       );
       win.document.close();
@@ -1618,7 +1618,7 @@
       if (IS_GAS) return null;
       const daysAgo = (d, h = 0) => new Date(Date.now() - d * 86400000 - h * 3600000).toISOString();
       const settings = {
-        store_name: 'KutirGhor',
+        store_name: 'KurerGhor',
         store_logo: DEFAULT_LOGO_URL,
         store_name_logo: '',
         store_tagline: 'Curated Goods Built to Endure',
@@ -2233,7 +2233,7 @@
               <div className="invoice-box">
                 <div className="invoice-banner">
                   <div>
-                    <h3 style={{ fontSize: '1.15rem' }}>{settings.store_name || 'KutirGhor'}</h3>
+                    <h3 style={{ fontSize: '1.15rem' }}>{settings.store_name || 'KurerGhor'}</h3>
                     <small style={{ color: '#B9CBE4' }}>{settings.support_email || 'webtocraft@gmail.com'}</small>
                   </div>
                   <div style={{ textAlign: 'right' }}>
@@ -2455,7 +2455,7 @@
       const categoryMap = useMemo(() => { const m = {}; categories.forEach((c) => { m[c.id] = c.name; }); return m; }, [categories]);
       const countByCat = useMemo(() => { const c = {}; products.forEach((p) => { c[p.categoryId] = (c[p.categoryId] || 0) + 1; }); return c; }, [products]);
       const wishlistSet = useMemo(() => new Set(wishlistIds), [wishlistIds]);
-      const featuredProducts = useMemo(() => { const f = products.filter((p) => p.featured); return (f.length ? f : products).slice(0, 8); }, [products]);
+      const featuredProducts = useMemo(() => { const f = products.filter((p) => p.featured); return (f.length ? f : products).slice(0, 16); }, [products]);
       const saleProducts = useMemo(() => products.filter((p) => p.salePrice && p.salePrice < p.price).slice(0, 4), [products]);
       // Admin-configurable category collection, positioned directly after Featured Products.
       const collectionCategoryId = String(settings.home_collection_category_id || '');
@@ -3387,7 +3387,7 @@
       const adminCacheRef = useRef({});
       const settingsRef = useRef(settings);
 
-      const storeName = settings.store_name || 'KutirGhor';
+      const storeName = settings.store_name || 'KurerGhor';
       const storeLogo = getSafeLogoUrl(settings.store_logo);
 
       const categoryMap = useMemo(() => {
@@ -4849,7 +4849,7 @@
       const [confirmPw, setConfirmPw] = useState('');
       const [showPw, setShowPw] = useState(false);
 
-      const storeName = settings.store_name || 'KutirGhor';
+      const storeName = settings.store_name || 'KurerGhor';
       const categoryMap = useMemo(() => { const m = {}; categories.forEach((c) => { m[c.id] = c.name; }); return m; }, [categories]);
 
       const mountedRef = useRef(true);
@@ -5722,7 +5722,7 @@
       };
 
       const currency = settings.currency_symbol || '$';
-      const storeName = settings.store_name || 'KutirGhor';
+      const storeName = settings.store_name || 'KurerGhor';
       const storeLogo = getSafeLogoUrl(settings.store_logo);
       const cartCount = useMemo(() => cart.reduce((s, i) => s + i.quantity, 0), [cart]);
 
