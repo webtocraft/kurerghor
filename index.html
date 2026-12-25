@@ -6033,5 +6033,317 @@
     const root = ReactDOM.createRoot(document.getElementById('root'));
     root.render(<App />);
   </script>
+  <!-- Kureghor WhatsApp Live Chat Popup -->
+<style>
+  :root {
+    --kg-wa-primary: #16a34a;
+    --kg-wa-dark: #14532d;
+    --kg-wa-bg: #ffffff;
+    --kg-wa-text: #1f2937;
+    --kg-wa-muted: #6b7280;
+    --kg-wa-border: #e5e7eb;
+  }
+
+  .kg-wa-launcher {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #14532d, #16a34a);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 18px 8px 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(20, 83, 45, 0.3);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .kg-wa-launcher:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(20, 83, 45, 0.38);
+  }
+
+  .kg-wa-launcher-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    flex-shrink: 0;
+  }
+
+  .kg-wa-popup {
+    position: fixed;
+    right: 20px;
+    bottom: 84px;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    background: var(--kg-wa-bg);
+    border: 1px solid var(--kg-wa-border);
+    border-radius: 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+    z-index: 99999;
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    font-family: inherit;
+  }
+
+  .kg-wa-popup.is-open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .kg-wa-header {
+    background: linear-gradient(135deg, #14532d, #16a34a);
+    color: #fff;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .kg-wa-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .kg-wa-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    object-fit: cover;
+    background: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    flex-shrink: 0;
+  }
+
+  .kg-wa-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .kg-wa-status {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: #dcfce7;
+  }
+
+  .kg-wa-close {
+    background: rgba(255, 255, 255, 0.16);
+    border: none;
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .kg-wa-body {
+    padding: 16px;
+    background: #f8fafc;
+  }
+
+  .kg-wa-bubble {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px 14px 14px 4px;
+    padding: 11px 13px;
+    font-size: 13px;
+    color: var(--kg-wa-text);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .kg-wa-field {
+    margin-bottom: 11px;
+  }
+
+  .kg-wa-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--kg-wa-text);
+    margin-bottom: 5px;
+  }
+
+  .kg-wa-field input,
+  .kg-wa-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--kg-wa-text);
+    background: #fff;
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .kg-wa-field input:focus,
+  .kg-wa-field textarea:focus {
+    border-color: var(--kg-wa-primary);
+  }
+
+  .kg-wa-submit {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 14px;
+    background: var(--kg-wa-primary);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s ease;
+  }
+
+  .kg-wa-submit:hover {
+    background: #15803d;
+  }
+
+  .kg-wa-note {
+    margin-top: 9px;
+    font-size: 11px;
+    color: var(--kg-wa-muted);
+    text-align: center;
+  }
+
+  @media (max-width: 480px) {
+    .kg-wa-launcher {
+      right: 14px;
+      bottom: 14px;
+      padding: 6px 15px 6px 6px;
+    }
+    .kg-wa-popup {
+      right: 14px;
+      bottom: 74px;
+    }
+  }
+</style>
+
+<button type="button" class="kg-wa-launcher" id="kgWaToggle" aria-expanded="false" aria-controls="kgWaPopup">
+  <img
+    src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj0HlhfsvNSqJ4tKuH0JOVUV57QH5tb0mNKOgsDlBxe9v1eq78GCj-1M7R3GBp5OZRaFUgQKBCL-qBEAmmcbfuKzitWKqC2GAX08dJtMD_BYS0uiU7PDxBPWkFY0kG1j3eatJNPE0B0c8ZYyMZ9WrX2eZc4KtSu70UdfBTu5RFB6VyLdZr18HbbKeqhHTE/s1600/ic.png"
+    alt="কুড়েঘর আইকন"
+    class="kg-wa-launcher-icon"
+  />
+  <span>কুড়েঘর চ্যাট</span>
+</button>
+
+<div class="kg-wa-popup" id="kgWaPopup" role="dialog" aria-label="কুড়েঘর হোয়াটসঅ্যাপ লাইভ চ্যাট">
+  <div class="kg-wa-header">
+    <div class="kg-wa-brand">
+      <img
+        src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj0HlhfsvNSqJ4tKuH0JOVUV57QH5tb0mNKOgsDlBxe9v1eq78GCj-1M7R3GBp5OZRaFUgQKBCL-qBEAmmcbfuKzitWKqC2GAX08dJtMD_BYS0uiU7PDxBPWkFY0kG1j3eatJNPE0B0c8ZYyMZ9WrX2eZc4KtSu70UdfBTu5RFB6VyLdZr18HbbKeqhHTE/s1600/ic.png"
+        alt="কুড়েঘর"
+        class="kg-wa-avatar"
+      />
+      <div>
+        <h4 class="kg-wa-title">কুড়েঘর সাপোর্ট</h4>
+        <p class="kg-wa-status">সাধারণত কয়েক মিনিটেই রিপ্লাই দেওয়া হয়</p>
+      </div>
+    </div>
+    <button type="button" class="kg-wa-close" id="kgWaClose" aria-label="চ্যাট বন্ধ করুন">&times;</button>
+  </div>
+
+  <div class="kg-wa-body">
+    <div class="kg-wa-bubble">
+      আসসালামু আলাইকুম! <strong>কুড়েঘর</strong>-এ আপনাকে স্বাগতম। আপনার নাম ও বার্তা লিখুন—সরাসরি হোয়াটসঅ্যাপে যুক্ত হয়ে যাবেন।
+    </div>
+
+    <form id="kgWaForm">
+      <div class="kg-wa-field">
+        <label for="kgWaName">আপনার নাম</label>
+        <input type="text" id="kgWaName" placeholder="যেমন: সাকিব" required />
+      </div>
+
+      <div class="kg-wa-field">
+        <label for="kgWaMsg">বার্তা</label>
+        <textarea id="kgWaMsg" rows="3" placeholder="আপনার জিজ্ঞাসা বা অর্ডার সংক্রান্ত তথ্য লিখুন..." required></textarea>
+      </div>
+
+      <button type="submit" class="kg-wa-submit">
+        <span>হোয়াটসঅ্যাপে পাঠান</span>
+      </button>
+      <div class="kg-wa-note">বর্তমান পেজের লিংক স্বয়ংক্রিয়ভাবে যুক্ত হবে</div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  var WHATSAPP_NUMBER = "8801711466850"; // আপনার হোয়াটসঅ্যাপ নম্বর বসান
+
+  var toggleBtn = document.getElementById("kgWaToggle");
+  var closeBtn = document.getElementById("kgWaClose");
+  var popup = document.getElementById("kgWaPopup");
+  var form = document.getElementById("kgWaForm");
+  var nameInput = document.getElementById("kgWaName");
+  var msgInput = document.getElementById("kgWaMsg");
+
+  if (!toggleBtn || !popup || !form) return;
+
+  function setOpen(isOpen) {
+    popup.classList.toggle("is-open", isOpen);
+    toggleBtn.setAttribute("aria-expanded", String(isOpen));
+    if (isOpen) {
+      setTimeout(function () { nameInput.focus(); }, 120);
+    }
+  }
+
+  toggleBtn.addEventListener("click", function () {
+    setOpen(!popup.classList.contains("is-open"));
+  });
+
+  closeBtn.addEventListener("click", function () {
+    setOpen(false);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setOpen(false);
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var visitorName = nameInput.value.trim();
+    var visitorMsg = msgInput.value.trim();
+    if (!visitorName || !visitorMsg) return;
+
+    var pageUrl = window.location.href || "https://kurerghor.web.app";
+    var text =
+      "আসসালামু আলাইকুম কুড়েঘর,\n" +
+      "নাম: " + visitorName + "\n" +
+      "বার্তা: " + visitorMsg + "\n" +
+      "পেজ: " + pageUrl;
+
+    var url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
+    window.open(url, "_blank", "noopener,noreferrer");
+  });
+})();
+</script>
 </body>
 </html>
