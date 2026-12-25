@@ -12,6 +12,6 @@ jobs:
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: "${{ secrets.GITHUB_TOKEN }}"
-          firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_BANGLATV }}"
-          projectId: banglatv
+          firebaseServiceAccount: "${{ secrets.FIREBASE_SERVICE_ACCOUNT_KURERGHOR }}"
+          projectId: kurerghor
           channelId: live
