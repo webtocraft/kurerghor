@@ -1183,14 +1183,86 @@
     .prod-row-dragging { opacity: 0.42; background: #EEF3FB !important; }
     .prod-row-drop-above td { box-shadow: inset 0 2.5px 0 0 var(--gold-500); background: #FFFBF0; }
     .prod-row-drop-below td { box-shadow: inset 0 -2.5px 0 0 var(--gold-500); background: #FFFBF0; }
+
+    /* Product Size & Color Variants */
+    .variant-block { margin-bottom: 16px; }
+    .variant-label { display: flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 700; color: var(--navy-900); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 8px; }
+    .variant-label strong { color: var(--navy-600); text-transform: none; letter-spacing: 0; font-weight: 700; }
+    .variant-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .size-pill {
+      min-width: 44px; padding: 7px 14px; border: 1.5px solid var(--border); border-radius: 8px;
+      background: #fff; color: var(--navy-900); font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; transition: var(--transition); line-height: 1.2;
+    }
+    .size-pill:hover { border-color: var(--navy-600); background: var(--navy-50); }
+    .size-pill.active { background: var(--navy-900); border-color: var(--navy-900); color: #fff; box-shadow: 0 4px 10px rgba(11,29,58,0.18); }
+    .color-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px;
+      border: 1.5px solid var(--border); border-radius: 999px; background: #fff;
+      color: var(--navy-900); font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: var(--transition);
+    }
+    .color-pill:hover { border-color: var(--navy-600); background: var(--navy-50); }
+    .color-pill.active { border-color: var(--navy-900); background: var(--navy-50); box-shadow: 0 0 0 2px rgba(11,29,58,0.14); font-weight: 700; }
+    .color-dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(11,29,58,0.22); flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.45); }
+    .variant-tags-inline { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .variant-tag {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px;
+      background: var(--navy-50); border: 1px solid var(--border); color: var(--navy-800);
+      font-size: 0.7rem; font-weight: 600; line-height: 1.25;
+    }
+    .variant-swatch-sm { width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(11,29,58,0.25); flex-shrink: 0; }
+    .variant-editor-box {
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: var(--navy-50); margin-bottom: 14px;
+    }
+    .variant-editor-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: 0.85rem; font-weight: 700; color: var(--navy-900); }
+    .variant-chip-list { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; min-height: 28px; }
+    .variant-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 10px;
+      background: #fff; border: 1px solid #CBD5E1; border-radius: 999px; font-size: 0.8rem; font-weight: 600; color: var(--navy-900);
+    }
+    .variant-chip-remove {
+      width: 18px; height: 18px; border-radius: 50%; border: none; background: #F1F5F9; color: #475569;
+      display: grid; place-items: center; font-size: 0.72rem; cursor: pointer; padding: 0; line-height: 1;
+    }
+    .variant-chip-remove:hover { background: var(--danger); color: #fff; }
+    .variant-add-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .variant-color-picker { width: 42px; height: 38px; padding: 2px; border: 1px solid var(--border); border-radius: 8px; background: #fff; cursor: pointer; flex-shrink: 0; }
+    .variant-presets { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; align-items: center; }
+    .variant-preset-btn {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px;
+      border: 1px dashed #B9CBE4; background: #fff; color: var(--navy-700); font-size: 0.72rem; font-weight: 600;
+      cursor: pointer; transition: var(--transition);
+    }
+    .variant-preset-btn:hover { border-style: solid; border-color: var(--navy-700); background: #EEF3FB; }
+    .variant-preset-btn:disabled { opacity: 0.4; cursor: default; }
+    .variant-modal-preview { display: flex; gap: 14px; align-items: center; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .variant-modal-thumb { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); flex-shrink: 0; background: var(--navy-50); }
+    .variant-modal-title { font-size: 1rem; font-weight: 800; color: var(--navy-900); margin-bottom: 4px; line-height: 1.3; }
+    .variant-modal-price { display: flex; align-items: baseline; gap: 8px; }
+    /* Multi Homepage Sections Manager */
+    .home-sections-manager { margin: 22px 0 18px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--navy-50); }
+    .home-sections-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .home-section-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 10px; transition: var(--transition); }
+    .home-section-card:last-child { margin-bottom: 0; }
+    .home-section-card.is-hidden { opacity: 0.68; background: #F8FAFC; }
+    .home-section-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px dashed var(--border); }
+    .home-section-num { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; font-weight: 800; color: var(--navy-900); background: #EEF3FB; border: 1px solid #D5E1F2; padding: 3px 9px; border-radius: 999px; }
+    .home-section-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .home-section-icon-btn {
+      width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 7px; background: #fff; color: var(--navy-800);
+      display: grid; place-items: center; font-size: 0.74rem; cursor: pointer; transition: var(--transition); padding: 0;
+    }
+    .home-section-icon-btn:hover:not(:disabled) { background: var(--navy-900); border-color: var(--navy-900); color: var(--gold-400); }
+    .home-section-icon-btn:disabled { opacity: 0.32; cursor: not-allowed; }
+    .home-section-icon-btn.danger:hover:not(:disabled) { background: var(--danger); border-color: var(--danger); color: #fff; }
   </style>
 </head>
 <body>
   <div id="root">
     <div class="kg-initial-loader" role="status" aria-label="লোড হচ্ছে">
-      <span class="kg-loader-mark">KG</span>
+      <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj0HlhfsvNSqJ4tKuH0JOVUV57QH5tb0mNKOgsDlBxe9v1eq78GCj-1M7R3GBp5OZRaFUgQKBCL-qBEAmmcbfuKzitWKqC2GAX08dJtMD_BYS0uiU7PDxBPWkFY0kG1j3eatJNPE0B0c8ZYyMZ9WrX2eZc4KtSu70UdfBTu5RFB6VyLdZr18HbbKeqhHTE/s1600/ic.png" alt="কুড়েঘর আইকন" width="36" height="36" loading="lazy" decoding="async" class="kg-wa-launcher-icon">
       <span class="kg-loader-line"></span>
-      <span class="kg-loader-caption">কুড়েঘর লোড হচ্ছে...</span>
+      <span class="kg-loader-caption">কুড়ের ঘর</span>
     </div>
   </div>
 
@@ -1198,7 +1270,7 @@
        or any CORS-enabled API adapter endpoint. Leave blank for Apps Script native hosting. -->
   <script>
     window.HH_CONFIG = Object.assign({
-      API_BASE_URL: 'https://script.google.com/macros/s/AKfycby-AXTx7nJOWJoIj5JMhsdjVl-ow1FkJKr5u3CKe5eS-v-zuj5P1R-CZnUOc-T3RbL_/exec', // Cloudflare Worker URL (recommended for Blogger / GitHub Pages)
+      API_BASE_URL: 'https://script.google.com/macros/s/AKfycbxN0EXl2lryRv-QnZIjov1CjlbnFUmnpw7GqIhapiBxx74G3zydkUdEqWlFQ8AU0ZM-qA/exec', // Cloudflare Worker URL (recommended for Blogger / GitHub Pages)
       BASE_PATH: '/',   // GitHub project site example: '/your-repository/'
       API_TIMEOUT_MS: 25000
     }, window.HH_CONFIG || {});
@@ -1208,6 +1280,201 @@
 window.addEventListener("DOMContentLoaded", function () {
 const { useState, useEffect, useMemo, useRef, useCallback } = React;
 const ORDER_STATUSES = ['Pending', 'Confirmed', 'Shipped', 'Delivered', 'Cancelled'];
+const SIZE_PRESETS = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'Free Size'];
+const COLOR_PRESETS = [
+    { name: 'Black', hex: '#111827' },
+    { name: 'White', hex: '#FFFFFF' },
+    { name: 'Navy', hex: '#0B1D3A' },
+    { name: 'Red', hex: '#DC2626' },
+    { name: 'Blue', hex: '#2563EB' },
+    { name: 'Green', hex: '#15803D' },
+    { name: 'Grey', hex: '#6B7280' },
+    { name: 'Beige', hex: '#D6C7B2' },
+    { name: 'Gold', hex: '#C9962B' }
+];
+function isValidHexColor(hex) {
+    return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/.test(String(hex || '').trim());
+}
+function normalizeHexColor(hex, fallback = '#0B1D3A') {
+    const raw = String(hex || '').trim();
+    if (/^#([0-9a-fA-F]{6})$/.test(raw))
+        return raw.toUpperCase();
+    if (/^#([0-9a-fA-F]{3})$/.test(raw))
+        return ('#' + raw[1] + raw[1] + raw[2] + raw[2] + raw[3] + raw[3]).toUpperCase();
+    return fallback;
+}
+function guessColorHex(name) {
+    const k = String(name || '').trim().toLowerCase();
+    const map = {
+        black: '#111827', white: '#FFFFFF', navy: '#0B1D3A', 'midnight navy': '#0B1D3A',
+        blue: '#2563EB', 'royal blue': '#1D4ED8', sky: '#38BDF8', red: '#DC2626',
+        maroon: '#7F1D1D', green: '#15803D', olive: '#4D5D33', grey: '#6B7280',
+        gray: '#6B7280', charcoal: '#374151', beige: '#D6C7B2', cream: '#F5F0E6',
+        brown: '#78350F', tan: '#B48A64', gold: '#C9962B', yellow: '#EAB308',
+        orange: '#EA580C', pink: '#EC4899', purple: '#7C3AED', silver: '#9CA3AF'
+    };
+    return map[k] || '#0B1D3A';
+}
+function parseSizes(val) {
+    let list = [];
+    if (Array.isArray(val)) {
+        list = val;
+    }
+    else if (typeof val === 'string') {
+        const raw = val.trim();
+        if (!raw)
+            return [];
+        try {
+            const parsed = JSON.parse(raw);
+            list = Array.isArray(parsed) ? parsed : raw.split(/[\n,|]+/);
+        }
+        catch (e) {
+            list = raw.split(/[\n,|]+/);
+        }
+    }
+    const seen = new Set();
+    const out = [];
+    list.forEach((item) => {
+        const s = String(item == null ? '' : item).trim();
+        const k = s.toLowerCase();
+        if (s && !seen.has(k)) {
+            seen.add(k);
+            out.push(s.slice(0, 40));
+        }
+    });
+    return out;
+}
+function parseColors(val) {
+    let list = [];
+    if (Array.isArray(val)) {
+        list = val;
+    }
+    else if (typeof val === 'string') {
+        const raw = val.trim();
+        if (!raw)
+            return [];
+        try {
+            const parsed = JSON.parse(raw);
+            list = Array.isArray(parsed) ? parsed : raw.split(/[\n,|]+/);
+        }
+        catch (e) {
+            list = raw.split(/[\n,|]+/);
+        }
+    }
+    const seen = new Set();
+    const out = [];
+    list.forEach((item) => {
+        let name = '';
+        let hex = '';
+        if (item && typeof item === 'object') {
+            name = String(item.name || item.label || '').trim();
+            hex = String(item.hex || item.code || item.color || '').trim();
+        }
+        else {
+            const s = String(item == null ? '' : item).trim();
+            if (!s)
+                return;
+            const parts = s.split(':');
+            name = String(parts[0] || '').trim();
+            hex = parts.length > 1 ? String(parts.slice(1).join(':') || '').trim() : '';
+        }
+        if (!name)
+            return;
+        const k = name.toLowerCase();
+        if (seen.has(k))
+            return;
+        seen.add(k);
+        out.push({ name: name.slice(0, 40), hex: isValidHexColor(hex) ? normalizeHexColor(hex) : guessColorHex(name) });
+    });
+    return out;
+}
+function hasProductVariants(product) {
+    return parseSizes(product && product.sizes).length > 0 || parseColors(product && product.colors).length > 0;
+}
+function makeCartKey(productId, size, color) {
+    return String(productId || '').trim() + '||' + String(size || '').trim().toLowerCase() + '||' + String(color || '').trim().toLowerCase();
+}
+function normalizeCartItem(it) {
+    if (!it || !it.productId)
+        return null;
+    const productId = String(it.productId).trim();
+    const size = String(it.size || '').trim().slice(0, 40);
+    const color = String(it.color || '').trim().slice(0, 40);
+    const colorHex = isValidHexColor(it.colorHex) ? normalizeHexColor(it.colorHex) : (color ? guessColorHex(color) : '');
+    const quantity = Math.max(1, Math.floor(Number(it.quantity) || 1));
+    return { key: makeCartKey(productId, size, color), productId, quantity, size, color, colorHex };
+}
+function normalizeCartList(list) {
+    if (!Array.isArray(list))
+        return [];
+    const map = new Map();
+    list.forEach((raw) => {
+        const it = normalizeCartItem(raw);
+        if (!it)
+            return;
+        if (map.has(it.key)) {
+            map.get(it.key).quantity += it.quantity;
+        }
+        else {
+            map.set(it.key, it);
+        }
+    });
+    return Array.from(map.values());
+}
+function formatVariantSummary(it) {
+    const parts = [];
+    if (it && it.size)
+        parts.push('Size: ' + String(it.size).trim());
+    if (it && it.color)
+        parts.push('Color: ' + String(it.color).trim());
+    return parts.join(' · ');
+}
+function renderVariantTags(it) {
+    const size = String((it && it.size) || '').trim();
+    const color = String((it && it.color) || '').trim();
+    if (!size && !color)
+        return null;
+    const colorHex = isValidHexColor(it && it.colorHex) ? normalizeHexColor(it.colorHex) : (color ? guessColorHex(color) : '');
+    return (React.createElement("div", { className: "variant-tags-inline" },
+        size && React.createElement("span", { className: "variant-tag" }, "Size: ", size),
+        color && React.createElement("span", { className: "variant-tag" },
+            React.createElement("span", { className: "variant-swatch-sm", style: { backgroundColor: colorHex } }),
+            "Color: ",
+            color)));
+}
+function createHomeSectionId() {
+    return 'sec-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+}
+function parseHomeSections(settings) {
+    const src = settings || {};
+    const raw = src.home_sections;
+    if (raw !== undefined && raw !== null && String(raw).trim() !== '') {
+        try {
+            const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+            if (Array.isArray(parsed)) {
+                return parsed.map((sec, idx) => ({
+                    id: String((sec && sec.id) || ('sec-' + (idx + 1))),
+                    title: String((sec && sec.title) || '').trim(),
+                    categoryId: String((sec && sec.categoryId) || '').trim(),
+                    count: Math.max(1, Math.min(24, parseInt(sec && sec.count, 10) || 8)),
+                    enabled: sec && sec.enabled !== undefined ? Boolean(sec.enabled) : true
+                }));
+            }
+        }
+        catch (e) { }
+    }
+    const legacyCat = String(src.home_collection_category_id || '').trim();
+    if (legacyCat) {
+        return [{
+                id: 'sec-legacy-1',
+                title: String(src.home_collection_title || 'Shop This Collection').trim(),
+                categoryId: legacyCat,
+                count: Math.max(1, Math.min(24, parseInt(src.home_collection_count, 10) || 8)),
+                enabled: true
+            }];
+    }
+    return [];
+}
 const DEFAULT_LOGO_URL = 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuAam9L7ij3u5SBuFDpmipPKa_4db__mx-fDII0GvkmMk3g3aFYSSqt3fiYU9whrrhO0AnLOU00Vu1IA6uFZxIB0P8ABuhsmScXO0isd-2MHWaL19zGYXAAYEgzd5SHrc2W1GBpq-jHpJDbJvA9uOI_gS06VNZcdKp_sp9cfbZVNwdsXOoAa5MwyGk6bQ/s1600/k.png';
 const productDetailCache = new Map();
 const PRODUCT_DETAIL_CACHE_TTL_MS = 120000;
@@ -1443,12 +1710,21 @@ function printOrderInvoice(order, settings, currency) {
         window.alert('Please allow pop-ups to print or save your invoice as PDF.');
         return;
     }
-    const itemsHtml = (order.items || []).map((it) => '<tr>' +
-        '<td><strong>' + escapeHtml(it.name) + '</strong><br/><span style="color:#64748B;font-size:11px;">SKU: ' + escapeHtml(it.sku || '—') + '</span></td>' +
+    const itemsHtml = (order.items || []).map((it) => {
+        const vParts = [];
+        if (it.size)
+            vParts.push('Size: ' + escapeHtml(it.size));
+        if (it.color) {
+            const sw = isValidHexColor(it.colorHex) ? normalizeHexColor(it.colorHex) : guessColorHex(it.color);
+            vParts.push('<span style="display:inline-flex;align-items:center;gap:4px;"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;border:1px solid #CBD5E1;background:' + escapeHtml(sw) + ';"></span>Color: ' + escapeHtml(it.color) + '</span>');
+        }
+        const vHtml = vParts.length ? '<div style="margin-top:3px;font-size:11px;color:#0B1D3A;font-weight:600;display:flex;gap:10px;flex-wrap:wrap;">' + vParts.join('') + '</div>' : '';
+        return '<tr>' +
+            '<td><strong>' + escapeHtml(it.name) + '</strong>' + vHtml + '<br/><span style="color:#64748B;font-size:11px;">SKU: ' + escapeHtml(it.sku || '—') + '</span></td>' +
         '<td style="text-align:center;">' + escapeHtml(it.quantity) + '</td>' +
         '<td style="text-align:right;">' + escapeHtml(formatMoney(it.unitPrice, currency)) + '</td>' +
         '<td style="text-align:right;"><strong>' + escapeHtml(formatMoney(it.unitPrice * it.quantity, currency)) + '</strong></td>' +
-        '</tr>').join('');
+        '</tr>'; }).join('');
     win.document.write('<!DOCTYPE html><html><head><title>Invoice ' + escapeHtml(order.orderNumber) + '</title>' +
         '<style>' +
         'body{font-family:Inter,Arial,sans-serif;color:#0D1B2A;margin:30px;font-size:13px;}' +
@@ -1671,9 +1947,9 @@ const localPreviewState = (() => {
         { id: 'cat-outdoor', name: 'Travel & Outdoor', slug: 'travel-outdoor', icon: '🧭', description: 'Weekender duffels and field gear.', sortOrder: 6, active: true }
     ];
     const products = [
-        { id: 'prd-001', name: 'Northshore Wool Peacoat', slug: 'northshore-wool-peacoat', categoryId: 'cat-apparel', price: 265, salePrice: 219, stock: 14, image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80', images: ['https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=900&q=80'], description: 'Crafted from heavyweight 24oz Italian melton wool in deep midnight navy with satin-lined sleeves.', featured: true, sku: 'HH-APP-101', rating: 4.9, reviewCount: 128, badge: 'Best Seller', specs: { Material: '85% Italian Wool', Fit: 'Tailored Classic', Care: 'Dry Clean Only', Warranty: '2 Years' }, active: true, createdAt: '2026-11-28T10:00:00.000Z' },
-        { id: 'prd-002', name: 'Merino Crewneck Sweater', slug: 'merino-crewneck-sweater', categoryId: 'cat-apparel', price: 118, salePrice: null, stock: 26, image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&q=80', images: ['https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=80'], description: 'Ultra-fine 19.5-micron Australian merino wool knitted for breathable warmth.', featured: false, sku: 'HH-APP-102', rating: 4.7, reviewCount: 74, badge: '', specs: { Material: '100% Merino Wool', Fit: 'Modern Regular' }, active: true, createdAt: '2026-11-18T10:00:00.000Z' },
-        { id: 'prd-003', name: 'Harbor Waxed Canvas Parka', slug: 'harbor-waxed-canvas-parka', categoryId: 'cat-apparel', price: 230, salePrice: 189, stock: 4, image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80', images: ['https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1548126032-079a0fb0099d?auto=format&fit=crop&w=900&q=80'], description: 'Water-repellent waxed cotton exterior paired with brushed flannel lining and solid brass hardware.', featured: true, sku: 'HH-APP-103', rating: 4.8, reviewCount: 61, badge: 'Limited', specs: { Shell: '10oz Waxed Cotton', Pockets: '6 Utility Pockets' }, active: true, createdAt: '2026-11-22T10:00:00.000Z' },
+        { id: 'prd-001', name: 'Northshore Wool Peacoat', slug: 'northshore-wool-peacoat', categoryId: 'cat-apparel', price: 265, salePrice: 219, stock: 14, image: 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80', images: ['https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1544022613-e87ca75a784a?auto=format&fit=crop&w=900&q=80'], description: 'Crafted from heavyweight 24oz Italian melton wool in deep midnight navy with satin-lined sleeves.', featured: true, sku: 'HH-APP-101', rating: 4.9, reviewCount: 128, badge: 'Best Seller', specs: { Material: '85% Italian Wool', Fit: 'Tailored Classic', Care: 'Dry Clean Only', Warranty: '2 Years' }, sizes: ['S', 'M', 'L', 'XL'], colors: [{ name: 'Navy', hex: '#0B1D3A' }, { name: 'Charcoal', hex: '#374151' }, { name: 'Beige', hex: '#D6C7B2' }], active: true, createdAt: '2026-11-28T10:00:00.000Z' },
+        { id: 'prd-002', name: 'Merino Crewneck Sweater', slug: 'merino-crewneck-sweater', categoryId: 'cat-apparel', price: 118, salePrice: null, stock: 26, image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&q=80', images: ['https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=80'], description: 'Ultra-fine 19.5-micron Australian merino wool knitted for breathable warmth.', featured: false, sku: 'HH-APP-102', rating: 4.7, reviewCount: 74, badge: '', specs: { Material: '100% Merino Wool', Fit: 'Modern Regular' }, sizes: ['S', 'M', 'L', 'XL', 'XXL'], colors: [{ name: 'Cream', hex: '#F5F0E6' }, { name: 'Navy', hex: '#0B1D3A' }, { name: 'Grey', hex: '#6B7280' }], active: true, createdAt: '2026-11-18T10:00:00.000Z' },
+        { id: 'prd-003', name: 'Harbor Waxed Canvas Parka', slug: 'harbor-waxed-canvas-parka', categoryId: 'cat-apparel', price: 230, salePrice: 189, stock: 4, image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80', images: ['https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1548126032-079a0fb0099d?auto=format&fit=crop&w=900&q=80'], description: 'Water-repellent waxed cotton exterior paired with brushed flannel lining and solid brass hardware.', featured: true, sku: 'HH-APP-103', rating: 4.8, reviewCount: 61, badge: 'Limited', specs: { Shell: '10oz Waxed Cotton', Pockets: '6 Utility Pockets' }, sizes: ['M', 'L', 'XL'], colors: [{ name: 'Olive', hex: '#4D5D33' }, { name: 'Black', hex: '#111827' }, { name: 'Navy', hex: '#0B1D3A' }], active: true, createdAt: '2026-11-22T10:00:00.000Z' },
         { id: 'prd-004', name: 'Selvedge Everyday Oxford Shirt', slug: 'selvedge-everyday-oxford-shirt', categoryId: 'cat-apparel', price: 88, salePrice: null, stock: 34, image: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80', images: ['https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80'], description: 'Organic long-staple cotton with soft garment-washed finish.', featured: false, sku: 'HH-APP-104', rating: 4.6, reviewCount: 52, badge: '', specs: { Material: '100% Organic Cotton' }, active: true, createdAt: '2026-10-25T10:00:00.000Z' },
         { id: 'prd-005', name: 'Auralis Pro ANC Headphones', slug: 'auralis-pro-anc-headphones', categoryId: 'cat-electronics', price: 349, salePrice: 279, stock: 19, image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80', images: ['https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80', 'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=900&q=80'], description: 'Adaptive hybrid ANC with 45mm titanium drivers and 42-hour battery.', featured: true, sku: 'HH-AUD-201', rating: 4.9, reviewCount: 214, badge: 'Top Rated', specs: { Battery: '42 Hours', Drivers: '45mm Titanium' }, active: true, createdAt: '2026-12-01T10:00:00.000Z' },
         { id: 'prd-006', name: 'Cobalt Portable Hi-Fi Speaker', slug: 'cobalt-portable-hifi-speaker', categoryId: 'cat-electronics', price: 165, salePrice: null, stock: 22, image: 'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=80', images: ['https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=80'], description: '360-degree acoustic clarity wrapped in anodized aluminum with IP67 waterproofing.', featured: false, sku: 'HH-AUD-202', rating: 4.7, reviewCount: 89, badge: 'New', specs: { Rating: 'IP67 Waterproof', Battery: '20 Hours' }, active: true, createdAt: '2026-11-29T10:00:00.000Z' },
@@ -1844,16 +2120,28 @@ function callBackend(fnName, ...args) {
                 if (fnName === 'submitOrder') {
                     const u = getAuth(args[0]);
                     const inp = args[1] || {};
-                    const items = inp.items || [];
+                    const mergedMap = new Map();
+                    (Array.isArray(inp.items) ? inp.items : []).forEach((raw) => {
+                        const it = normalizeCartItem(raw);
+                        if (!it)
+                            return;
+                        if (mergedMap.has(it.key))
+                            mergedMap.get(it.key).quantity += it.quantity;
+                        else
+                            mergedMap.set(it.key, it);
+                    });
+                    const items = Array.from(mergedMap.values());
                     let subtotal = 0;
                     const orderItems = [];
+                    const reqByProduct = {};
                     for (const it of items) {
                         const pr = st.products.find((p) => p.id === it.productId);
-                        if (!pr || pr.stock < it.quantity)
+                        reqByProduct[it.productId] = (reqByProduct[it.productId] || 0) + it.quantity;
+                        if (!pr || pr.stock < reqByProduct[it.productId])
                             return resolve({ success: false, message: 'Insufficient stock for ' + (pr ? pr.name : 'item') });
                         const price = getEffectivePrice(pr);
                         subtotal += price * it.quantity;
-                        orderItems.push({ productId: pr.id, name: pr.name, image: pr.image, sku: pr.sku, unitPrice: price, quantity: it.quantity });
+                        orderItems.push({ productId: pr.id, name: pr.name, image: pr.image, sku: pr.sku, unitPrice: price, quantity: it.quantity, size: it.size || '', color: it.color || '', colorHex: it.colorHex || '' });
                     }
                     let discount = 0, couponCode = '';
                     if (inp.couponCode) {
@@ -2011,7 +2299,7 @@ function callBackend(fnName, ...args) {
                     if (data.image && !imgs.includes(data.image))
                         imgs.unshift(data.image);
                     const nowIso = new Date().toISOString();
-                    const rec = { id: idx >= 0 ? data.id : 'prd-' + Date.now(), name: data.name, slug: String(data.name).toLowerCase().replace(/[^a-z0-9]+/g, '-'), categoryId: data.categoryId, price: Number(data.price), salePrice: Number(data.salePrice) > 0 && Number(data.salePrice) < Number(data.price) ? Number(data.salePrice) : null, stock: Number(data.stock || 0), image: data.image || imgs[0] || '', images: imgs, description: data.description || '', featured: Boolean(data.featured), sku: data.sku || 'HH-NEW', rating: idx >= 0 ? st.products[idx].rating : 4.8, reviewCount: idx >= 0 ? st.products[idx].reviewCount : 0, badge: data.badge || '', specs: idx >= 0 ? st.products[idx].specs : {}, active: true, createdAt: idx >= 0 ? st.products[idx].createdAt : nowIso, updatedAt: nowIso };
+                    const rec = { id: idx >= 0 ? data.id : 'prd-' + Date.now(), name: data.name, slug: String(data.name).toLowerCase().replace(/[^a-z0-9]+/g, '-'), categoryId: data.categoryId, price: Number(data.price), salePrice: Number(data.salePrice) > 0 && Number(data.salePrice) < Number(data.price) ? Number(data.salePrice) : null, stock: Number(data.stock || 0), image: data.image || imgs[0] || '', images: imgs, description: data.description || '', featured: Boolean(data.featured), sku: data.sku || 'HH-NEW', rating: idx >= 0 ? st.products[idx].rating : 4.8, reviewCount: idx >= 0 ? st.products[idx].reviewCount : 0, badge: data.badge || '', specs: data.specs && typeof data.specs === 'object' ? data.specs : (idx >= 0 ? st.products[idx].specs : {}), sizes: parseSizes(data.sizes !== undefined ? data.sizes : (idx >= 0 ? st.products[idx].sizes : [])), colors: parseColors(data.colors !== undefined ? data.colors : (idx >= 0 ? st.products[idx].colors : [])), active: true, createdAt: idx >= 0 ? st.products[idx].createdAt : nowIso, updatedAt: nowIso };
                     if (idx >= 0) {
                         st.products.splice(idx, 1);
                         st.products.unshift(rec);
@@ -2271,6 +2559,7 @@ function InvoiceModal({ order, settings, currency, onClose }) {
                                         React.createElement("img", { className: "tbl-thumb", src: it.image || FALLBACK_IMG, alt: it.name, loading: "lazy", decoding: "async", onError: (e) => { e.currentTarget.src = FALLBACK_IMG; } }),
                                         React.createElement("div", null,
                                             React.createElement("strong", { style: { color: 'var(--navy-900)' } }, it.name),
+                                            renderVariantTags(it),
                                             React.createElement("div", { style: { fontSize: '0.75rem', color: 'var(--text-muted)' } }, it.sku)))),
                                 React.createElement("td", { style: { textAlign: 'center', fontWeight: 700 } }, it.quantity),
                                 React.createElement("td", { style: { textAlign: 'right' } }, formatMoney(it.unitPrice, currency)),
@@ -2384,19 +2673,92 @@ const ProductCard = React.memo(function ProductCard({ product, categoryName, cur
                 React.createElement("button", { className: "btn btn-outline btn-sm", style: { flex: '0 0 auto', padding: '7px 11px' }, onClick: () => onOpen(product.id) },
                     React.createElement("i", { className: "fa-solid fa-arrow-right" }))))));
 });
+function VariantPickerModal({ product, currency, inCartQty, onClose, onConfirm }) {
+    const sizes = useMemo(() => parseSizes(product && product.sizes), [product]);
+    const colors = useMemo(() => parseColors(product && product.colors), [product]);
+    const [selectedSize, setSelectedSize] = useState(sizes[0] || '');
+    const [selectedColor, setSelectedColor] = useState(colors[0] ? colors[0].name : '');
+    const [qty, setQty] = useState(1);
+    useEffect(() => {
+        setSelectedSize(sizes[0] || '');
+        setSelectedColor(colors[0] ? colors[0].name : '');
+        setQty(1);
+    }, [product && product.id]);
+    if (!product)
+        return null;
+    const discount = getDiscountPercent(product);
+    const remaining = Math.max(0, Number(product.stock || 0) - Number(inCartQty || 0));
+    const maxQty = Math.max(1, remaining || 1);
+    const activeColorObj = colors.find((c) => c.name === selectedColor) || colors[0] || null;
+    const buildVariant = () => ({
+        size: sizes.length ? selectedSize : '',
+        color: colors.length && activeColorObj ? activeColorObj.name : '',
+        colorHex: colors.length && activeColorObj ? activeColorObj.hex : ''
+    });
+    return (React.createElement("div", { className: "overlay", onClick: onClose },
+        React.createElement("div", { className: "modal", style: { maxWidth: 460 }, onClick: (e) => e.stopPropagation() },
+            React.createElement("div", { className: "modal-header" },
+                React.createElement("h3", null,
+                    React.createElement("i", { className: "fa-solid fa-sliders" }),
+                    " Select Options"),
+                React.createElement("button", { type: "button", className: "modal-close", onClick: onClose },
+                    React.createElement("i", { className: "fa-solid fa-xmark" }))),
+            React.createElement("div", { className: "modal-body" },
+                React.createElement("div", { className: "variant-modal-preview" },
+                    React.createElement("img", { className: "variant-modal-thumb", src: product.image || FALLBACK_IMG, alt: product.name, onError: (e) => { e.currentTarget.src = FALLBACK_IMG; } }),
+                    React.createElement("div", { style: { minWidth: 0 } },
+                        React.createElement("div", { className: "variant-modal-title" }, product.name),
+                        React.createElement("div", { className: "variant-modal-price" },
+                            React.createElement("span", { className: 'price-current' + (discount > 0 ? ' on-sale' : ''), style: { fontSize: '1.15rem' } }, formatCompactMoney(getEffectivePrice(product), currency)),
+                            discount > 0 && React.createElement("span", { className: "price-original" }, formatCompactMoney(product.price, currency))),
+                        React.createElement("div", { style: { fontSize: '0.78rem', color: remaining <= 0 ? 'var(--danger)' : 'var(--text-muted)', marginTop: 4, fontWeight: 600 } },
+                            remaining <= 0 ? 'All available stock is already in your cart' : (remaining <= 5 ? `Only ${remaining} more available` : `${product.stock} in stock`)))),
+                sizes.length > 0 && (React.createElement("div", { className: "variant-block" },
+                    React.createElement("div", { className: "variant-label" },
+                        "Size:",
+                        React.createElement("strong", null, selectedSize || sizes[0])),
+                    React.createElement("div", { className: "variant-pills" }, sizes.map((sz) => (React.createElement("button", { key: sz, type: "button", className: 'size-pill' + (selectedSize === sz ? ' active' : ''), onClick: () => setSelectedSize(sz) }, sz)))))),
+                colors.length > 0 && (React.createElement("div", { className: "variant-block" },
+                    React.createElement("div", { className: "variant-label" },
+                        "Color:",
+                        React.createElement("strong", null, selectedColor || (colors[0] && colors[0].name))),
+                    React.createElement("div", { className: "variant-pills" }, colors.map((cl) => (React.createElement("button", { key: cl.name, type: "button", className: 'color-pill' + (selectedColor === cl.name ? ' active' : ''), onClick: () => setSelectedColor(cl.name) },
+                        React.createElement("span", { className: "color-dot", style: { backgroundColor: cl.hex } }),
+                        cl.name)))))),
+                React.createElement("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 14, marginBottom: 18 } },
+                    React.createElement("span", { className: "variant-label", style: { marginBottom: 0 } }, "Quantity"),
+                    React.createElement("div", { className: "qty-control" },
+                        React.createElement("button", { type: "button", disabled: remaining <= 0 || qty <= 1, onClick: () => setQty((q) => Math.max(1, q - 1)) },
+                            React.createElement("i", { className: "fa-solid fa-minus" })),
+                        React.createElement("span", null, remaining <= 0 ? 0 : qty),
+                        React.createElement("button", { type: "button", disabled: remaining <= 0 || qty >= maxQty, onClick: () => setQty((q) => Math.min(maxQty, q + 1)) },
+                            React.createElement("i", { className: "fa-solid fa-plus" })))),
+                React.createElement("div", { style: { display: 'flex', gap: 10 } },
+                    React.createElement("button", { type: "button", className: "btn btn-primary", style: { flex: 1 }, disabled: remaining <= 0, onClick: () => onConfirm(product, qty, buildVariant(), false) },
+                        React.createElement("i", { className: "fa-solid fa-cart-plus" }),
+                        " Add to Cart"),
+                    React.createElement("button", { type: "button", className: "btn btn-gold", disabled: remaining <= 0, onClick: () => onConfirm(product, qty, buildVariant(), true) },
+                        React.createElement("i", { className: "fa-solid fa-bolt" }),
+                        " Buy Now"))))));
+}
 function HomePage({ settings, categories, products, currency, wishlistIds, onToggleWishlist, onNavigateShop, onOpenProduct, onAddToCart }) {
     const categoryMap = useMemo(() => { const m = {}; categories.forEach((c) => { m[c.id] = c.name; }); return m; }, [categories]);
     const countByCat = useMemo(() => { const c = {}; products.forEach((p) => { c[p.categoryId] = (c[p.categoryId] || 0) + 1; }); return c; }, [products]);
     const wishlistSet = useMemo(() => new Set(wishlistIds), [wishlistIds]);
     const featuredProducts = useMemo(() => { const f = products.filter((p) => p.featured); return (f.length ? f : products).slice(0, 16); }, [products]);
     const saleProducts = useMemo(() => products.filter((p) => p.salePrice && p.salePrice < p.price).slice(0, 4), [products]);
-    const collectionCategoryId = String(settings.home_collection_category_id || '');
-    const collectionCategory = categories.find((c) => c.id === collectionCategoryId);
-    const collectionTitle = String(settings.home_collection_title || 'Shop This Collection').trim();
-    const collectionLimit = Math.max(1, Math.min(24, parseInt(settings.home_collection_count, 10) || 8));
-    const collectionProducts = useMemo(() => collectionCategoryId
-        ? products.filter((p) => p.categoryId === collectionCategoryId).slice(0, collectionLimit)
-        : [], [products, collectionCategoryId, collectionLimit]);
+    const homeSections = useMemo(() => {
+        const list = parseHomeSections(settings);
+        return list.filter((s) => s.enabled && s.categoryId).map((s) => {
+            const cat = categories.find((c) => c.id === s.categoryId);
+            if (!cat)
+                return null;
+            const prods = products.filter((p) => p.categoryId === s.categoryId).slice(0, s.count);
+            if (!prods.length)
+                return null;
+            return { id: s.id, category: cat, title: s.title || (cat.name + ' Collection'), products: prods };
+        }).filter(Boolean);
+    }, [settings, categories, products]);
     return (React.createElement("div", null,
         React.createElement("section", { className: "hero-section" },
             React.createElement("div", { className: "container" },
@@ -2463,20 +2825,20 @@ function HomePage({ settings, categories, products, currency, wishlistIds, onTog
                         "View Full Catalog ",
                         React.createElement("i", { className: "fa-solid fa-arrow-right" }))),
                 React.createElement("div", { className: "product-grid" }, featuredProducts.map((p) => (React.createElement(ProductCard, { key: p.id, product: p, categoryName: categoryMap[p.categoryId], currency: currency, wishlisted: wishlistSet.has(p.id), onToggleWishlist: onToggleWishlist, onOpen: onOpenProduct, onAddToCart: onAddToCart })))))),
-        collectionCategory && collectionProducts.length > 0 && (React.createElement("section", { className: "section", style: { paddingTop: 10 } },
+        homeSections.map((sec) => (React.createElement("section", { key: sec.id, className: "section", style: { paddingTop: 10 } },
             React.createElement("div", { className: "container" },
                 React.createElement("div", { className: "section-header" },
                     React.createElement("div", null,
                         React.createElement("span", { className: "section-eyebrow" },
-                            collectionCategory.name,
+                            sec.category.name,
                             " Collection"),
-                        React.createElement("h2", { className: "section-title" }, collectionTitle)),
-                    React.createElement("button", { className: "btn btn-outline btn-sm", onClick: () => onNavigateShop({ categoryId: collectionCategory.id }) },
+                        React.createElement("h2", { className: "section-title" }, sec.title)),
+                    React.createElement("button", { className: "btn btn-outline btn-sm", onClick: () => onNavigateShop({ categoryId: sec.category.id }) },
                         "View All ",
-                        collectionCategory.name,
+                        sec.category.name,
                         " ",
                         React.createElement("i", { className: "fa-solid fa-arrow-right" }))),
-                React.createElement("div", { className: "product-grid" }, collectionProducts.map((p) => (React.createElement(ProductCard, { key: p.id, product: p, categoryName: categoryMap[p.categoryId], currency: currency, wishlisted: wishlistSet.has(p.id), onToggleWishlist: onToggleWishlist, onOpen: onOpenProduct, onAddToCart: onAddToCart }))))))),
+                React.createElement("div", { className: "product-grid" }, sec.products.map((p) => (React.createElement(ProductCard, { key: p.id, product: p, categoryName: categoryMap[p.categoryId], currency: currency, wishlisted: wishlistSet.has(p.id), onToggleWishlist: onToggleWishlist, onOpen: onOpenProduct, onAddToCart: onAddToCart })))))))),
         React.createElement("section", { className: "section", style: { paddingTop: 10, paddingBottom: 10 } },
             React.createElement("div", { className: "container" },
                 React.createElement("div", { className: "features-band" },
@@ -2662,7 +3024,22 @@ function ProductDetailPage({ productId, categories, products, currency, settings
     const [related, setRelated] = useState([]);
     const [activeIdx, setActiveIdx] = useState(0);
     const [qty, setQty] = useState(1);
+    const [selectedSize, setSelectedSize] = useState('');
+    const [selectedColor, setSelectedColor] = useState('');
     const [lightboxOpen, setLightboxOpen] = useState(false);
+    const pdpSizes = useMemo(() => parseSizes(product && product.sizes), [product]);
+    const pdpColors = useMemo(() => parseColors(product && product.colors), [product]);
+    useEffect(() => {
+        if (!product) {
+            setSelectedSize('');
+            setSelectedColor('');
+            return;
+        }
+        const sz = parseSizes(product.sizes);
+        const cl = parseColors(product.colors);
+        setSelectedSize((prev) => sz.includes(prev) ? prev : (sz[0] || ''));
+        setSelectedColor((prev) => cl.some((c) => c.name === prev) ? prev : (cl[0] ? cl[0].name : ''));
+    }, [product && product.id, product && product.sizes, product && product.colors]);
     const categoryMap = useMemo(() => { const m = {}; categories.forEach((c) => { m[c.id] = c.name; }); return m; }, [categories]);
     const wishlistSet = useMemo(() => new Set(wishlistIds), [wishlistIds]);
     useEffect(() => {
@@ -2806,6 +3183,18 @@ function ProductDetailPage({ productId, categories, products, currency, settings
                     React.createElement("i", { className: isOut ? 'fa-solid fa-circle-xmark' : isLow ? 'fa-solid fa-triangle-exclamation' : 'fa-solid fa-circle-check' }),
                     isOut ? 'Currently out of stock' : isLow ? `Low Stock — Only ${product.stock} left` : `In Stock (${product.stock} available)`),
                 React.createElement("p", { className: "pdp-description" }, product.description),
+                pdpSizes.length > 0 && (React.createElement("div", { className: "variant-block" },
+                    React.createElement("div", { className: "variant-label" },
+                        "Size:",
+                        React.createElement("strong", null, selectedSize || pdpSizes[0])),
+                    React.createElement("div", { className: "variant-pills" }, pdpSizes.map((sz) => (React.createElement("button", { key: sz, type: "button", className: 'size-pill' + ((selectedSize || pdpSizes[0]) === sz ? ' active' : ''), onClick: () => setSelectedSize(sz) }, sz)))))),
+                pdpColors.length > 0 && (React.createElement("div", { className: "variant-block" },
+                    React.createElement("div", { className: "variant-label" },
+                        "Color:",
+                        React.createElement("strong", null, selectedColor || (pdpColors[0] && pdpColors[0].name))),
+                    React.createElement("div", { className: "variant-pills" }, pdpColors.map((cl) => (React.createElement("button", { key: cl.name, type: "button", className: 'color-pill' + ((selectedColor || (pdpColors[0] && pdpColors[0].name)) === cl.name ? ' active' : ''), onClick: () => setSelectedColor(cl.name) },
+                        React.createElement("span", { className: "color-dot", style: { backgroundColor: cl.hex } }),
+                        cl.name)))))),
                 React.createElement("div", { className: "qty-actions" },
                     React.createElement("div", { className: "qty-control" },
                         React.createElement("button", { disabled: isOut || qty <= 1, onClick: () => setQty((q) => Math.max(1, q - 1)) },
@@ -2813,11 +3202,17 @@ function ProductDetailPage({ productId, categories, products, currency, settings
                         React.createElement("span", null, isOut ? 0 : qty),
                         React.createElement("button", { disabled: isOut || qty >= product.stock, onClick: () => setQty((q) => Math.min(product.stock, q + 1)) },
                             React.createElement("i", { className: "fa-solid fa-plus" }))),
-                    React.createElement("button", { className: "btn btn-primary btn-lg", style: { flex: 1 }, disabled: isOut, onClick: () => onAddToCart(product, qty) },
+                    React.createElement("button", { className: "btn btn-primary btn-lg", style: { flex: 1 }, disabled: isOut, onClick: () => {
+                            const activeCl = pdpColors.find((c) => c.name === selectedColor) || pdpColors[0] || null;
+                            onAddToCart(product, qty, { size: pdpSizes.length ? (selectedSize || pdpSizes[0]) : '', color: activeCl ? activeCl.name : '', colorHex: activeCl ? activeCl.hex : '' });
+                        } },
                         React.createElement("i", { className: "fa-solid fa-cart-plus" }),
                         " ",
                         isOut ? 'Out of Stock' : 'Add to Cart'),
-                    !isOut && (React.createElement("button", { className: "btn btn-gold btn-lg", onClick: () => onBuyNow(product, qty) },
+                    !isOut && (React.createElement("button", { className: "btn btn-gold btn-lg", onClick: () => {
+                            const activeCl = pdpColors.find((c) => c.name === selectedColor) || pdpColors[0] || null;
+                            onBuyNow(product, qty, { size: pdpSizes.length ? (selectedSize || pdpSizes[0]) : '', color: activeCl ? activeCl.name : '', colorHex: activeCl ? activeCl.hex : '' });
+                        } },
                         React.createElement("i", { className: "fa-solid fa-bolt" }),
                         " Buy Now")),
                     React.createElement("button", { className: "btn btn-outline btn-lg", style: { padding: '12px 15px', color: wishlisted ? 'var(--danger)' : 'var(--navy-900)', borderColor: wishlisted ? 'var(--danger)' : 'var(--border)' }, title: wishlisted ? 'Remove from Wishlist' : 'Save to Wishlist', onClick: () => onToggleWishlist(product.id) },
@@ -3078,10 +3473,18 @@ function CartDrawer({ cart, products, settings, currency, user, token, addresses
         if (defaultAddr && !shipAddress)
             setShipAddress(formatAddressLine(defaultAddr));
     }, [user, defaultAddr]);
-    const enriched = useMemo(() => cart.map((it) => {
+    const enriched = useMemo(() => cart.map((raw) => {
+        const it = normalizeCartItem(raw);
+        if (!it)
+            return null;
         const p = products.find((x) => x.id === it.productId);
         return p ? Object.assign(Object.assign({}, it), { product: p, unitPrice: getEffectivePrice(p) }) : null;
     }).filter(Boolean), [cart, products]);
+    const qtyByProduct = useMemo(() => {
+        const m = {};
+        enriched.forEach((it) => { m[it.productId] = (m[it.productId] || 0) + it.quantity; });
+        return m;
+    }, [enriched]);
     const subtotal = Math.round(enriched.reduce((s, it) => s + it.unitPrice * it.quantity, 0) * 100) / 100;
     const discount = !appliedCoupon || subtotal < appliedCoupon.minOrder ? 0
         : Math.min(subtotal, Math.round((appliedCoupon.type === 'percent' ? subtotal * appliedCoupon.value / 100 : appliedCoupon.value) * 100) / 100);
@@ -3126,7 +3529,7 @@ function CartDrawer({ cart, products, settings, currency, user, token, addresses
         setSubmitting(true);
         try {
             const res = await callBackend('submitOrder', token, {
-                items: enriched.map((it) => ({ productId: it.productId, quantity: it.quantity })),
+                items: enriched.map((it) => ({ productId: it.productId, quantity: it.quantity, size: it.size || '', color: it.color || '', colorHex: it.colorHex || '' })),
                 customerName: shipName,
                 customerEmail: shipEmail,
                 customerPhone: shipPhone,
@@ -3225,17 +3628,18 @@ function CartDrawer({ cart, products, settings, currency, user, token, addresses
                 React.createElement("div", { className: "form-group" },
                     React.createElement("label", { className: "form-label" }, "Order Notes (Optional)"),
                     React.createElement("input", { className: "form-input", placeholder: "Delivery instructions...", value: notes, onChange: (e) => setNotes(e.target.value) })))) : (React.createElement(React.Fragment, null,
-                enriched.map((item) => (React.createElement("div", { key: item.productId, className: "cart-item" },
+                enriched.map((item) => (React.createElement("div", { key: item.key, className: "cart-item" },
                     React.createElement("img", { className: "cart-item-img", src: item.product.image || FALLBACK_IMG, alt: item.product.name, loading: "lazy", decoding: "async", onError: (e) => { e.currentTarget.src = FALLBACK_IMG; } }),
                     React.createElement("div", { className: "cart-item-info" },
                         React.createElement("div", { className: "cart-item-title" }, item.product.name),
-                        React.createElement("div", { style: { fontSize: '0.86rem', fontWeight: 700, color: 'var(--navy-700)' } }, formatMoney(item.unitPrice, currency)),
+                        renderVariantTags(item),
+                        React.createElement("div", { style: { fontSize: '0.86rem', fontWeight: 700, color: 'var(--navy-700)', marginTop: (item.size || item.color) ? 3 : 0 } }, formatMoney(item.unitPrice, currency)),
                         React.createElement("div", { className: "cart-item-controls" },
                             React.createElement("div", { className: "mini-qty" },
-                                React.createElement("button", { onClick: () => onUpdateQty(item.productId, item.quantity - 1) }, "-"),
+                                React.createElement("button", { onClick: () => onUpdateQty(item.key, item.quantity - 1) }, "-"),
                                 React.createElement("span", null, item.quantity),
-                                React.createElement("button", { disabled: item.quantity >= item.product.stock, onClick: () => onUpdateQty(item.productId, item.quantity + 1) }, "+")),
-                            React.createElement("button", { style: { background: 'none', border: 'none', color: 'var(--danger)', fontSize: '0.8rem', fontWeight: 600 }, onClick: () => onRemove(item.productId) },
+                                React.createElement("button", { disabled: (qtyByProduct[item.productId] || 0) >= item.product.stock, onClick: () => onUpdateQty(item.key, item.quantity + 1) }, "+")),
+                            React.createElement("button", { style: { background: 'none', border: 'none', color: 'var(--danger)', fontSize: '0.8rem', fontWeight: 600 }, onClick: () => onRemove(item.key) },
                                 React.createElement("i", { className: "fa-solid fa-trash-can" }),
                                 " Remove")))))),
                 React.createElement("div", { style: { marginTop: 16 } },
@@ -3307,6 +3711,10 @@ function AdminPanel({ user, token, products, categories, settings, currency, onP
     const [editingCategory, setEditingCategory] = useState(null);
     const [editingCoupon, setEditingCoupon] = useState(null);
     const [settingsForm, setSettingsForm] = useState(Object.assign({}, settings));
+    const [homeSections, setHomeSections] = useState(() => parseHomeSections(settings));
+    const [sizeInput, setSizeInput] = useState('');
+    const [colorNameInput, setColorNameInput] = useState('');
+    const [colorHexInput, setColorHexInput] = useState('#0B1D3A');
     const [saving, setSaving] = useState(false);
     const [dragProductId, setDragProductId] = useState(null);
     const [dragOverInfo, setDragOverInfo] = useState(null);
@@ -3328,7 +3736,13 @@ function AdminPanel({ user, token, products, categories, settings, currency, onP
     useEffect(() => {
         settingsRef.current = settings;
         setSettingsForm(Object.assign({}, settings));
+        setHomeSections(parseHomeSections(settings));
     }, [settings]);
+    useEffect(() => {
+        setSizeInput('');
+        setColorNameInput('');
+        setColorHexInput('#0B1D3A');
+    }, [editingProduct && editingProduct.id, Boolean(editingProduct)]);
     const loadDashboard = useCallback(async (force = false) => {
         const ts = adminCacheRef.current.dashboard || 0;
         if (!force && ts && Date.now() - ts < ADMIN_CACHE_TTL_MS)
@@ -3590,7 +4004,10 @@ function AdminPanel({ user, token, products, categories, settings, currency, onP
         e.preventDefault();
         setSaving(true);
         try {
-            let productPayload = Object.assign({}, editingProduct);
+            let productPayload = Object.assign(Object.assign({}, editingProduct), {
+                sizes: parseSizes(editingProduct.sizes),
+                colors: parseColors(editingProduct.colors)
+            });
             const isEdit = Boolean(productPayload.id);
             const prevIds = new Set(products.map((p) => String(p.id)));
             try {
@@ -3823,7 +4240,22 @@ function AdminPanel({ user, token, products, categories, settings, currency, onP
             const latestOrder = settingsRef.current && settingsRef.current.product_order !== undefined
                 ? settingsRef.current.product_order
                 : settingsForm.product_order;
-            const payload = Object.assign(Object.assign(Object.assign({}, settingsForm), (latestOrder !== undefined ? { product_order: latestOrder } : {})), { store_logo: String(settingsForm.store_logo || '').trim() || DEFAULT_LOGO_URL, store_name_logo: String(settingsForm.store_name_logo || '').trim() });
+            const cleanSections = (Array.isArray(homeSections) ? homeSections : []).map((s, idx) => ({
+                id: String((s && s.id) || createHomeSectionId()),
+                title: String((s && s.title) || '').trim(),
+                categoryId: String((s && s.categoryId) || '').trim(),
+                count: Math.max(1, Math.min(24, parseInt(s && s.count, 10) || 8)),
+                enabled: s && s.enabled !== undefined ? Boolean(s.enabled) : true
+            }));
+            const firstActiveSec = cleanSections.find((s) => s.enabled && s.categoryId);
+            const payload = Object.assign(Object.assign(Object.assign({}, settingsForm), (latestOrder !== undefined ? { product_order: latestOrder } : {})), {
+                store_logo: String(settingsForm.store_logo || '').trim() || DEFAULT_LOGO_URL,
+                store_name_logo: String(settingsForm.store_name_logo || '').trim(),
+                home_sections: JSON.stringify(cleanSections),
+                home_collection_title: firstActiveSec ? firstActiveSec.title : '',
+                home_collection_category_id: firstActiveSec ? firstActiveSec.categoryId : '',
+                home_collection_count: firstActiveSec ? String(firstActiveSec.count) : '8'
+            });
             const res = await callBackend('adminSaveSettings', token, payload);
             if (res && res.success) {
                 adminCacheRef.current.activity = 0;
@@ -4059,6 +4491,7 @@ function AdminPanel({ user, token, products, categories, settings, currency, onP
                                         React.createElement("td", null,
                                             (o.items || []).reduce((s, it) => s + it.quantity, 0),
                                             " item(s)",
+                                            (o.items || []).some((it) => it.size || it.color) && (React.createElement("div", { style: { fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: 2 } }, (o.items || []).map((it) => formatVariantSummary(it)).filter(Boolean).slice(0, 2).join(' | '))),
                                             o.couponCode && React.createElement("div", null,
                                                 React.createElement("span", { className: "badge badge-gold", style: { fontSize: '0.66rem' } }, o.couponCode))),
                                         React.createElement("td", null,
@@ -4076,7 +4509,7 @@ function AdminPanel({ user, token, products, categories, settings, currency, onP
                                                 " View")))))))),
                             React.createElement(PaginationBar, { page: ordersTbl.page, totalPages: ordersTbl.totalPages, totalItems: ordersTbl.filtered.length, pageSize: ordersTbl.pageSize, onPageChange: ordersTbl.setPage, onPageSizeChange: ordersTbl.setPageSize })))))),
                 section === 'products' && (React.createElement("div", { className: "panel-card" },
-                    React.createElement(TableToolbar, { search: productsTbl.search, onSearch: productsTbl.setSearch, placeholder: "Search products, SKU, category...", onExportCSV: () => exportTableToCSV('products-catalog.csv', ['SKU', 'Name', 'Category', 'Price', 'Sale Price', 'Stock', 'Featured'], productsTbl.filtered.map((p) => [p.sku, p.name, categoryMap[p.categoryId] || '', p.price, p.salePrice || '', p.stock, p.featured ? 'Yes' : 'No'])), onExportPDF: () => exportTableToPDF('Products Inventory Report', storeName, ['SKU', 'Product', 'Category', 'Price', 'Sale', 'Stock'], productsTbl.filtered.map((p) => [p.sku, p.name, categoryMap[p.categoryId] || '', formatMoney(p.price, currency), p.salePrice ? formatMoney(p.salePrice, currency) : '—', p.stock])), extraRight: React.createElement("button", { className: "btn btn-primary btn-sm", onClick: () => { var _a; return setEditingProduct({ name: '', categoryId: ((_a = categories[0]) === null || _a === void 0 ? void 0 : _a.id) || '', price: '', salePrice: '', stock: 10, image: '', images: '', description: '', featured: false, badge: '', sku: '', specs: '{}' }); } },
+                    React.createElement(TableToolbar, { search: productsTbl.search, onSearch: productsTbl.setSearch, placeholder: "Search products, SKU, category...", onExportCSV: () => exportTableToCSV('products-catalog.csv', ['SKU', 'Name', 'Category', 'Price', 'Sale Price', 'Stock', 'Featured'], productsTbl.filtered.map((p) => [p.sku, p.name, categoryMap[p.categoryId] || '', p.price, p.salePrice || '', p.stock, p.featured ? 'Yes' : 'No'])), onExportPDF: () => exportTableToPDF('Products Inventory Report', storeName, ['SKU', 'Product', 'Category', 'Price', 'Sale', 'Stock'], productsTbl.filtered.map((p) => [p.sku, p.name, categoryMap[p.categoryId] || '', formatMoney(p.price, currency), p.salePrice ? formatMoney(p.salePrice, currency) : '—', p.stock])), extraRight: React.createElement("button", { className: "btn btn-primary btn-sm", onClick: () => { var _a; return setEditingProduct({ name: '', categoryId: ((_a = categories[0]) === null || _a === void 0 ? void 0 : _a.id) || '', price: '', salePrice: '', stock: 10, image: '', images: '', description: '', featured: false, badge: '', sku: '', specs: '{}', sizes: [], colors: [] }); } },
                             React.createElement("i", { className: "fa-solid fa-plus" }),
                             " Add Product") }),
                     React.createElement("div", { className: "prod-reorder-bar" },
@@ -4159,7 +4592,9 @@ function AdminPanel({ user, token, products, categories, settings, currency, onP
                                             React.createElement("img", { className: "tbl-thumb", src: p.image || FALLBACK_IMG, alt: p.name, loading: "lazy", decoding: "async", onError: (e) => { e.currentTarget.src = FALLBACK_IMG; } }),
                                             React.createElement("div", null,
                                                 React.createElement("strong", { style: { color: 'var(--navy-900)', display: 'block' } }, p.name),
-                                                React.createElement("small", { style: { color: 'var(--text-muted)' } }, p.sku)))),
+                                                React.createElement("small", { style: { color: 'var(--text-muted)', display: 'block' } }, p.sku),
+                                                (parseSizes(p.sizes).length > 0 || parseColors(p.colors).length > 0) && (React.createElement("small", { style: { color: 'var(--navy-600)', fontWeight: 600, fontSize: '0.72rem' } },
+                                                    [parseSizes(p.sizes).length ? (parseSizes(p.sizes).length + ' Sizes') : '', parseColors(p.colors).length ? (parseColors(p.colors).length + ' Colors') : ''].filter(Boolean).join(' · ')))))),
                                     React.createElement("td", null, categoryMap[p.categoryId] || '—'),
                                     React.createElement("td", null, p.salePrice ? (React.createElement("span", null,
                                         React.createElement("strong", { style: { color: 'var(--danger)' } }, formatMoney(p.salePrice, currency)),
@@ -4170,7 +4605,7 @@ function AdminPanel({ user, token, products, categories, settings, currency, onP
                                     React.createElement("td", null, p.featured ? React.createElement("span", { className: "badge badge-gold" }, "Yes") : 'No'),
                                     React.createElement("td", null,
                                         React.createElement("div", { style: { display: 'flex', gap: 6 } },
-                                            React.createElement("button", { type: "button", className: "btn btn-outline btn-sm", onClick: () => setEditingProduct(Object.assign(Object.assign({}, p), { origStock: p.stock, salePrice: p.salePrice || '', images: (p.images || []).join('\n'), specs: JSON.stringify(p.specs || {}, null, 2) })) },
+                                            React.createElement("button", { type: "button", className: "btn btn-outline btn-sm", onClick: () => setEditingProduct(Object.assign(Object.assign({}, p), { origStock: p.stock, salePrice: p.salePrice || '', images: (p.images || []).join('\n'), specs: JSON.stringify(p.specs || {}, null, 2), sizes: parseSizes(p.sizes), colors: parseColors(p.colors) })) },
                                                 React.createElement("i", { className: "fa-solid fa-pen" })),
                                             React.createElement("button", { type: "button", className: "btn btn-danger btn-sm", onClick: () => handleDeleteProduct(p.id) },
                                                 React.createElement("i", { className: "fa-solid fa-trash" }))))));
@@ -4322,23 +4757,46 @@ function AdminPanel({ user, token, products, categories, settings, currency, onP
                             React.createElement("div", { className: "form-group" },
                                 React.createElement("label", { className: "form-label" }, "Announcement Bar"),
                                 React.createElement("input", { className: "form-input", value: settingsForm.announcement_bar || '', onChange: (e) => setSettingsForm(Object.assign(Object.assign({}, settingsForm), { announcement_bar: e.target.value })) })),
-                            React.createElement("div", { style: { margin: '22px 0 14px', padding: '16px', border: '1px solid var(--border)', borderRadius: 12, background: 'var(--navy-50)' } },
-                                React.createElement("h4", { style: { color: 'var(--navy-900)', marginBottom: 5 } },
-                                    React.createElement("i", { className: "fa-solid fa-layer-group" }),
-                                    " Homepage Category Collection"),
-                                React.createElement("p", { style: { color: 'var(--text-muted)', fontSize: '0.82rem', marginBottom: 14 } }, "Displays selected category products immediately after Featured Products."),
-                                React.createElement("div", { className: "form-row-3" },
-                                    React.createElement("div", { className: "form-group" },
-                                        React.createElement("label", { className: "form-label" }, "Section Title"),
-                                        React.createElement("input", { className: "form-input", placeholder: "e.g. Fashion Picks", value: settingsForm.home_collection_title || '', onChange: (e) => setSettingsForm(Object.assign(Object.assign({}, settingsForm), { home_collection_title: e.target.value })) })),
-                                    React.createElement("div", { className: "form-group" },
-                                        React.createElement("label", { className: "form-label" }, "Product Category"),
-                                        React.createElement("select", { className: "form-select", value: settingsForm.home_collection_category_id || '', onChange: (e) => setSettingsForm(Object.assign(Object.assign({}, settingsForm), { home_collection_category_id: e.target.value })) },
-                                            React.createElement("option", { value: "" }, "Disable this section"),
-                                            categories.map((c) => React.createElement("option", { key: c.id, value: c.id }, c.name)))),
-                                    React.createElement("div", { className: "form-group" },
-                                        React.createElement("label", { className: "form-label" }, "Products to Display"),
-                                        React.createElement("input", { type: "number", min: "1", max: "24", className: "form-input", value: settingsForm.home_collection_count || '8', onChange: (e) => setSettingsForm(Object.assign(Object.assign({}, settingsForm), { home_collection_count: e.target.value })) })))),
+                            React.createElement("div", { className: "home-sections-manager" },
+                                React.createElement("div", { className: "home-sections-head" },
+                                    React.createElement("div", null,
+                                        React.createElement("h4", { style: { color: 'var(--navy-900)', marginBottom: 4 } },
+                                            React.createElement("i", { className: "fa-solid fa-layer-group" }),
+                                            " Homepage Category Sections"),
+                                        React.createElement("p", { style: { color: 'var(--text-muted)', fontSize: '0.82rem', margin: 0 } }, "Add multiple category product sections. They appear in order immediately after Featured Products.")),
+                                    React.createElement("button", { type: "button", className: "btn btn-primary btn-sm", onClick: () => setHomeSections((prev) => [...prev, { id: createHomeSectionId(), title: '', categoryId: (categories[0] && categories[0].id) || '', count: 8, enabled: true }]) },
+                                        React.createElement("i", { className: "fa-solid fa-plus" }),
+                                        " Add Section")),
+                                homeSections.length === 0 ? (React.createElement("div", { style: { background: '#fff', border: '1px dashed var(--border)', borderRadius: 10, padding: '18px 14px', textAlign: 'center', color: 'var(--text-muted)', fontSize: '0.84rem' } }, "No extra homepage sections added yet. Click \"Add Section\" to display category collections on the home page.")) : (homeSections.map((sec, idx) => (React.createElement("div", { key: sec.id, className: 'home-section-card' + (sec.enabled ? '' : ' is-hidden') },
+                                    React.createElement("div", { className: "home-section-card-head" },
+                                        React.createElement("span", { className: "home-section-num" },
+                                            "Section #",
+                                            idx + 1,
+                                            !sec.enabled && React.createElement("span", { style: { color: 'var(--text-muted)', fontWeight: 600 } }, " (Hidden)")),
+                                        React.createElement("div", { className: "home-section-actions" },
+                                            React.createElement("label", { style: { display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: '0.76rem', fontWeight: 700, color: 'var(--navy-800)', cursor: 'pointer', marginRight: 4 } },
+                                                React.createElement("input", { type: "checkbox", checked: Boolean(sec.enabled), onChange: (e) => setHomeSections((prev) => prev.map((it, i) => i === idx ? Object.assign(Object.assign({}, it), { enabled: e.target.checked }) : it)) }),
+                                                sec.enabled ? 'Visible' : 'Hidden'),
+                                            React.createElement("button", { type: "button", className: "home-section-icon-btn", disabled: idx === 0, title: "Move up", onClick: () => setHomeSections((prev) => { if (idx <= 0)
+                                                    return prev; const next = prev.slice(); const tmp = next[idx - 1]; next[idx - 1] = next[idx]; next[idx] = tmp; return next; }) },
+                                                React.createElement("i", { className: "fa-solid fa-chevron-up" })),
+                                            React.createElement("button", { type: "button", className: "home-section-icon-btn", disabled: idx === homeSections.length - 1, title: "Move down", onClick: () => setHomeSections((prev) => { if (idx >= prev.length - 1)
+                                                    return prev; const next = prev.slice(); const tmp = next[idx + 1]; next[idx + 1] = next[idx]; next[idx] = tmp; return next; }) },
+                                                React.createElement("i", { className: "fa-solid fa-chevron-down" })),
+                                            React.createElement("button", { type: "button", className: "home-section-icon-btn danger", title: "Delete section", onClick: () => setHomeSections((prev) => prev.filter((_, i) => i !== idx)) },
+                                                React.createElement("i", { className: "fa-solid fa-trash" })))),
+                                    React.createElement("div", { className: "form-row-3" },
+                                        React.createElement("div", { className: "form-group", style: { marginBottom: 0 } },
+                                            React.createElement("label", { className: "form-label" }, "Section Title"),
+                                            React.createElement("input", { className: "form-input", placeholder: "e.g. Fashion Picks", value: sec.title || '', onChange: (e) => setHomeSections((prev) => prev.map((it, i) => i === idx ? Object.assign(Object.assign({}, it), { title: e.target.value }) : it)) })),
+                                        React.createElement("div", { className: "form-group", style: { marginBottom: 0 } },
+                                            React.createElement("label", { className: "form-label" }, "Product Category"),
+                                            React.createElement("select", { className: "form-select", value: sec.categoryId || '', onChange: (e) => setHomeSections((prev) => prev.map((it, i) => i === idx ? Object.assign(Object.assign({}, it), { categoryId: e.target.value }) : it)) },
+                                                React.createElement("option", { value: "" }, "-- Select category --"),
+                                                categories.map((c) => React.createElement("option", { key: c.id, value: c.id }, c.name)))),
+                                        React.createElement("div", { className: "form-group", style: { marginBottom: 0 } },
+                                            React.createElement("label", { className: "form-label" }, "Products to Display"),
+                                            React.createElement("input", { type: "number", min: "1", max: "24", className: "form-input", value: sec.count || 8, onChange: (e) => setHomeSections((prev) => prev.map((it, i) => i === idx ? Object.assign(Object.assign({}, it), { count: Math.max(1, Math.min(24, parseInt(e.target.value, 10) || 1)) }) : it)) })))))))),
                             React.createElement("div", { className: "form-row-2" },
                                 React.createElement("div", { className: "form-group" },
                                     React.createElement("label", { className: "form-label" }, "Hero Title"),
@@ -4460,6 +4918,86 @@ function AdminPanel({ user, token, products, categories, settings, currency, onP
                         React.createElement("div", { className: "form-group" },
                             React.createElement("label", { className: "form-label" }, "Description"),
                             React.createElement("textarea", { className: "form-textarea", rows: 3, value: editingProduct.description || '', onChange: (e) => setEditingProduct(Object.assign(Object.assign({}, editingProduct), { description: e.target.value })), required: true })),
+                        React.createElement("div", { className: "variant-editor-box" },
+                            React.createElement("div", { className: "variant-editor-title" },
+                                React.createElement("span", null,
+                                    React.createElement("i", { className: "fa-solid fa-ruler-horizontal", style: { marginRight: 6, color: 'var(--navy-600)' } }),
+                                    "Available Sizes (Optional)"),
+                                React.createElement("small", { style: { color: 'var(--text-muted)', fontWeight: 500 } }, parseSizes(editingProduct.sizes).length, " added")),
+                            React.createElement("div", { className: "variant-chip-list" }, parseSizes(editingProduct.sizes).length === 0 ? (React.createElement("small", { style: { color: 'var(--text-muted)' } }, "No sizes added — customers can buy without picking a size.")) : parseSizes(editingProduct.sizes).map((sz) => (React.createElement("span", { key: sz, className: "variant-chip" },
+                                sz,
+                                React.createElement("button", { type: "button", className: "variant-chip-remove", title: "Remove size", onClick: () => setEditingProduct(Object.assign(Object.assign({}, editingProduct), { sizes: parseSizes(editingProduct.sizes).filter((x) => x !== sz) })) }, "×"))))),
+                            React.createElement("div", { className: "variant-add-row" },
+                                React.createElement("input", { className: "form-input", style: { flex: 1, minWidth: 160 }, placeholder: "e.g. S, M, L, XL or 40, 42", value: sizeInput, onChange: (e) => setSizeInput(e.target.value), onKeyDown: (e) => {
+                                        if (e.key === 'Enter') {
+                                            e.preventDefault();
+                                            const added = parseSizes(sizeInput);
+                                            if (added.length) {
+                                                setEditingProduct(Object.assign(Object.assign({}, editingProduct), { sizes: parseSizes([...parseSizes(editingProduct.sizes), ...added]) }));
+                                                setSizeInput('');
+                                            }
+                                        }
+                                    } }),
+                                React.createElement("button", { type: "button", className: "btn btn-outline btn-sm", onClick: () => {
+                                        const added = parseSizes(sizeInput);
+                                        if (added.length) {
+                                            setEditingProduct(Object.assign(Object.assign({}, editingProduct), { sizes: parseSizes([...parseSizes(editingProduct.sizes), ...added]) }));
+                                            setSizeInput('');
+                                        }
+                                    } },
+                                    React.createElement("i", { className: "fa-solid fa-plus" }),
+                                    " Add")),
+                            React.createElement("div", { className: "variant-presets" },
+                                React.createElement("small", { style: { color: 'var(--text-muted)', marginRight: 2 } }, "Quick:"),
+                                SIZE_PRESETS.map((sz) => {
+                                    const exists = parseSizes(editingProduct.sizes).some((x) => x.toLowerCase() === sz.toLowerCase());
+                                    return (React.createElement("button", { key: sz, type: "button", className: "variant-preset-btn", disabled: exists, onClick: () => setEditingProduct(Object.assign(Object.assign({}, editingProduct), { sizes: parseSizes([...parseSizes(editingProduct.sizes), sz]) })) }, "+ ", sz));
+                                }))),
+                        React.createElement("div", { className: "variant-editor-box" },
+                            React.createElement("div", { className: "variant-editor-title" },
+                                React.createElement("span", null,
+                                    React.createElement("i", { className: "fa-solid fa-palette", style: { marginRight: 6, color: 'var(--navy-600)' } }),
+                                    "Available Colors (Optional)"),
+                                React.createElement("small", { style: { color: 'var(--text-muted)', fontWeight: 500 } }, parseColors(editingProduct.colors).length, " added")),
+                            React.createElement("div", { className: "variant-chip-list" }, parseColors(editingProduct.colors).length === 0 ? (React.createElement("small", { style: { color: 'var(--text-muted)' } }, "No colors added — customers can buy without picking a color.")) : parseColors(editingProduct.colors).map((cl) => (React.createElement("span", { key: cl.name, className: "variant-chip" },
+                                React.createElement("span", { className: "color-dot", style: { backgroundColor: cl.hex, width: 12, height: 12 } }),
+                                cl.name,
+                                React.createElement("button", { type: "button", className: "variant-chip-remove", title: "Remove color", onClick: () => setEditingProduct(Object.assign(Object.assign({}, editingProduct), { colors: parseColors(editingProduct.colors).filter((x) => x.name !== cl.name) })) }, "×"))))),
+                            React.createElement("div", { className: "variant-add-row" },
+                                React.createElement("input", { type: "color", className: "variant-color-picker", title: "Pick color swatch", value: isValidHexColor(colorHexInput) ? normalizeHexColor(colorHexInput) : '#0B1D3A', onChange: (e) => setColorHexInput(e.target.value) }),
+                                React.createElement("input", { className: "form-input", style: { flex: 1, minWidth: 160 }, placeholder: "Color name (e.g. Navy, Black)", value: colorNameInput, onChange: (e) => {
+                                        const val = e.target.value;
+                                        setColorNameInput(val);
+                                        const guessed = guessColorHex(val);
+                                        if (guessed !== '#0B1D3A' || val.trim().toLowerCase().includes('navy'))
+                                            setColorHexInput(guessed);
+                                    }, onKeyDown: (e) => {
+                                        if (e.key === 'Enter') {
+                                            e.preventDefault();
+                                            const name = colorNameInput.trim();
+                                            if (name) {
+                                                setEditingProduct(Object.assign(Object.assign({}, editingProduct), { colors: parseColors([...parseColors(editingProduct.colors), { name, hex: colorHexInput }]) }));
+                                                setColorNameInput('');
+                                            }
+                                        }
+                                    } }),
+                                React.createElement("button", { type: "button", className: "btn btn-outline btn-sm", onClick: () => {
+                                        const name = colorNameInput.trim();
+                                        if (name) {
+                                            setEditingProduct(Object.assign(Object.assign({}, editingProduct), { colors: parseColors([...parseColors(editingProduct.colors), { name, hex: colorHexInput }]) }));
+                                            setColorNameInput('');
+                                        }
+                                    } },
+                                    React.createElement("i", { className: "fa-solid fa-plus" }),
+                                    " Add")),
+                            React.createElement("div", { className: "variant-presets" },
+                                React.createElement("small", { style: { color: 'var(--text-muted)', marginRight: 2 } }, "Quick:"),
+                                COLOR_PRESETS.map((cl) => {
+                                    const exists = parseColors(editingProduct.colors).some((x) => x.name.toLowerCase() === cl.name.toLowerCase());
+                                    return (React.createElement("button", { key: cl.name, type: "button", className: "variant-preset-btn", disabled: exists, onClick: () => setEditingProduct(Object.assign(Object.assign({}, editingProduct), { colors: parseColors([...parseColors(editingProduct.colors), cl]) })) },
+                                        React.createElement("span", { className: "variant-swatch-sm", style: { backgroundColor: cl.hex } }),
+                                        cl.name));
+                                }))),
                         React.createElement("div", { className: "form-group" },
                             React.createElement("label", { className: "form-label" },
                                 React.createElement("i", { className: "fa-solid fa-list-check" }),
@@ -4834,6 +5372,7 @@ function CustomerPanel({ user, token, products, categories, settings, currency, 
                                     React.createElement("img", { className: "tbl-thumb", src: it.image || FALLBACK_IMG, alt: it.name, loading: "lazy", decoding: "async", onError: (e) => { e.currentTarget.src = FALLBACK_IMG; } }),
                                     React.createElement("div", null,
                                         React.createElement("strong", { style: { color: 'var(--navy-900)', cursor: 'pointer' }, onClick: () => onOpenProduct(it.productId) }, it.name),
+                                        renderVariantTags(it),
                                         React.createElement("div", { style: { fontSize: '0.78rem', color: 'var(--text-muted)' } },
                                             "Qty: ",
                                             it.quantity,
@@ -5009,13 +5548,14 @@ function App() {
     const [cart, setCart] = useState(() => {
         try {
             const parsed = JSON.parse(safeStorage.get('navyshop_cart', '[]'));
-            return Array.isArray(parsed) ? parsed : [];
+            return normalizeCartList(parsed);
         }
         catch (e) {
             return [];
         }
     });
     const [cartOpen, setCartOpen] = useState(false);
+    const [variantPickerProduct, setVariantPickerProduct] = useState(null);
     const [authModalMode, setAuthModalMode] = useState(null);
     const [userMenuOpen, setUserMenuOpen] = useState(false);
     const [mobileNavOpen, setMobileNavOpen] = useState(false);
@@ -5319,36 +5859,66 @@ function App() {
         setMobileNavOpen(false);
         window.scrollTo({ top: 0 });
     };
-    const addToCart = useCallback((product, quantity = 1) => {
-        if (product.stock <= 0) {
+    const addToCart = useCallback((product, quantity = 1, variant = null) => {
+        if (!product || product.stock <= 0) {
             addToast('Sorry, this item is out of stock.', 'error');
-            return;
+            return false;
         }
-        const inCart = (cartRef.current.find((i) => i.productId === product.id) || {}).quantity || 0;
-        if (inCart >= product.stock) {
+        if (variant === null && hasProductVariants(product)) {
+            setVariantPickerProduct(product);
+            return false;
+        }
+        const sizes = parseSizes(product.sizes);
+        const colors = parseColors(product.colors);
+        const chosenSize = variant && variant.size !== undefined ? String(variant.size || '').trim() : (sizes[0] || '');
+        const chosenColor = variant && variant.color !== undefined ? String(variant.color || '').trim() : (colors[0] ? colors[0].name : '');
+        const matchedColor = colors.find((c) => c.name.toLowerCase() === chosenColor.toLowerCase());
+        const chosenColorHex = variant && isValidHexColor(variant.colorHex)
+            ? normalizeHexColor(variant.colorHex)
+            : (matchedColor ? matchedColor.hex : (chosenColor ? guessColorHex(chosenColor) : ''));
+        const itemKey = makeCartKey(product.id, chosenSize, chosenColor);
+        const totalInCart = cartRef.current.reduce((sum, i) => sum + (i.productId === product.id ? i.quantity : 0), 0);
+        if (totalInCart >= product.stock) {
             addToast(`Only ${product.stock} in stock and all are already in your cart.`, 'info');
-            return;
+            return false;
         }
+        const allowed = Math.max(0, product.stock - totalInCart);
+        const toAdd = Math.min(allowed, Math.max(1, Math.floor(Number(quantity) || 1)));
         setCart((prev) => {
-            const existing = prev.find((i) => i.productId === product.id);
-            if (existing)
-                return prev.map((i) => i.productId === product.id ? Object.assign(Object.assign({}, i), { quantity: Math.min(product.stock, i.quantity + quantity) }) : i);
-            return [...prev, { productId: product.id, quantity: Math.min(product.stock, quantity) }];
+            const existing = prev.find((i) => makeCartKey(i.productId, i.size, i.color) === itemKey);
+            if (existing) {
+                return prev.map((i) => makeCartKey(i.productId, i.size, i.color) === itemKey
+                    ? Object.assign(Object.assign({}, i), { key: itemKey, size: chosenSize, color: chosenColor, colorHex: chosenColorHex, quantity: i.quantity + toAdd })
+                    : i);
+            }
+            return [...prev, { key: itemKey, productId: product.id, quantity: toAdd, size: chosenSize, color: chosenColor, colorHex: chosenColorHex }];
         });
-        const added = Math.min(product.stock, inCart + quantity) - inCart;
-        addToast(added < quantity ? `Added ${added} of ${quantity}: only ${product.stock} in stock.` : `Added "${product.name}" to your cart.`, added < quantity ? 'info' : 'success');
+        const vLabel = formatVariantSummary({ size: chosenSize, color: chosenColor });
+        addToast(toAdd < quantity
+            ? `Added ${toAdd} of ${quantity}: only ${product.stock} in stock.`
+            : `Added "${product.name}"${vLabel ? ' (' + vLabel + ')' : ''} to your cart.`, toAdd < quantity ? 'info' : 'success');
+        return true;
     }, [addToast]);
     const handleReorder = (order) => {
         let added = 0;
         let skipped = 0;
+        const working = normalizeCartList(cartRef.current).map((c) => Object.assign({}, c));
         (order.items || []).forEach((it) => {
             const prod = products.find((p) => p.id === it.productId);
             if (prod && prod.stock > 0) {
-                setCart((prev) => {
-                    const ex = prev.find((c) => c.productId === prod.id);
-                    const targetQty = Math.min(prod.stock, (ex ? ex.quantity : 0) + it.quantity);
-                    return ex ? prev.map((c) => c.productId === prod.id ? Object.assign(Object.assign({}, c), { quantity: targetQty }) : c) : [...prev, { productId: prod.id, quantity: targetQty }];
-                });
+                const used = working.reduce((sum, c) => sum + (c.productId === prod.id ? c.quantity : 0), 0);
+                const avail = Math.max(0, prod.stock - used);
+                if (avail <= 0) {
+                    skipped++;
+                    return;
+                }
+                const addQty = Math.min(avail, Math.max(1, Math.floor(Number(it.quantity) || 1)));
+                const item = normalizeCartItem({ productId: prod.id, quantity: addQty, size: it.size || '', color: it.color || '', colorHex: it.colorHex || '' });
+                const ex = working.find((c) => c.key === item.key);
+                if (ex)
+                    ex.quantity += addQty;
+                else
+                    working.push(item);
                 added++;
             }
             else {
@@ -5356,6 +5926,7 @@ function App() {
             }
         });
         if (added > 0) {
+            setCart(working);
             addToast(`Added ${added} item(s) to cart${skipped ? ` (${skipped} out of stock)` : ''}.`, 'success');
             setCartOpen(true);
         }
@@ -5425,11 +5996,21 @@ function App() {
             return;
         const productById = new Map(products.map((x) => [x.id, x]));
         setCart((prev) => {
-            const next = prev.map((i) => {
+            const usedByProd = {};
+            const next = [];
+            normalizeCartList(prev).forEach((i) => {
                 const p = productById.get(i.productId);
-                return p && p.active !== false && p.stock > 0 ? Object.assign(Object.assign({}, i), { quantity: Math.min(i.quantity, p.stock) }) : null;
-            }).filter(Boolean);
-            return next.length === prev.length && next.every((i, k) => i.quantity === prev[k].quantity) ? prev : next;
+                if (!p || p.active === false || p.stock <= 0)
+                    return;
+                const used = usedByProd[i.productId] || 0;
+                const remain = Math.max(0, p.stock - used);
+                if (remain <= 0)
+                    return;
+                const q = Math.min(i.quantity, remain);
+                usedByProd[i.productId] = used + q;
+                next.push(Object.assign(Object.assign({}, i), { quantity: q }));
+            });
+            return next.length === prev.length && next.every((i, k) => i.key === prev[k].key && i.quantity === prev[k].quantity) ? prev : next;
         });
     }, [products]);
     const handleLogout = async () => {
@@ -5576,7 +6157,8 @@ function App() {
                     React.createElement("i", { className: "fa-solid fa-spinner fa-spin" }),
                     " Setting Up...") : React.createElement(React.Fragment, null,
                     React.createElement("i", { className: "fa-solid fa-wand-magic-sparkles" }),
-                    " Initialize Demo Data"))))) : page === 'home' ? (React.createElement(HomePage, { settings: settings, categories: categories, products: orderedProducts, currency: currency, wishlistIds: wishlistIds, onToggleWishlist: handleToggleWishlist, onNavigateShop: navigateShop, onOpenProduct: openProduct, onAddToCart: addToCart })) : page === 'shop' ? (React.createElement(ShopPage, { categories: categories, products: orderedProducts, currency: currency, wishlistIds: wishlistIds, onToggleWishlist: handleToggleWishlist, shopFilters: shopFilters, setShopFilters: setShopFilters, onOpenProduct: openProduct, onAddToCart: addToCart })) : (React.createElement(ProductDetailPage, { productId: selectedProductId, categories: categories, products: orderedProducts, currency: currency, settings: settings, wishlistIds: wishlistIds, onToggleWishlist: handleToggleWishlist, onNavigateHome: navigateHome, onNavigateShop: navigateShop, onOpenProduct: openProduct, onAddToCart: addToCart, onBuyNow: (p, q) => { addToCart(p, q); setCartOpen(true); } }))),
+                    " Initialize Demo Data"))))) : page === 'home' ? (React.createElement(HomePage, { settings: settings, categories: categories, products: orderedProducts, currency: currency, wishlistIds: wishlistIds, onToggleWishlist: handleToggleWishlist, onNavigateShop: navigateShop, onOpenProduct: openProduct, onAddToCart: addToCart })) : page === 'shop' ? (React.createElement(ShopPage, { categories: categories, products: orderedProducts, currency: currency, wishlistIds: wishlistIds, onToggleWishlist: handleToggleWishlist, shopFilters: shopFilters, setShopFilters: setShopFilters, onOpenProduct: openProduct, onAddToCart: addToCart })) : (React.createElement(ProductDetailPage, { productId: selectedProductId, categories: categories, products: orderedProducts, currency: currency, settings: settings, wishlistIds: wishlistIds, onToggleWishlist: handleToggleWishlist, onNavigateHome: navigateHome, onNavigateShop: navigateShop, onOpenProduct: openProduct, onAddToCart: addToCart, onBuyNow: (p, q, v) => { if (addToCart(p, q, v))
+            setCartOpen(true); } }))),
         React.createElement("footer", { className: "footer" },
             React.createElement("div", { className: "container" },
                 React.createElement("div", { className: "footer-grid" },
@@ -5678,8 +6260,33 @@ function App() {
                     React.createElement("i", { className: "fa-solid fa-shield-halved" }),
                     " Admin Panel")))),
         authModalMode && React.createElement(AuthModal, { initialMode: authModalMode, onClose: () => setAuthModalMode(null), onAuthSuccess: handleAuthSuccess, onToast: addToast }),
-        cartOpen && (React.createElement(CartDrawer, { cart: cart, products: orderedProducts, settings: settings, currency: currency, user: user, token: token, addresses: addresses, onClose: () => setCartOpen(false), onUpdateQty: (pid, q) => q <= 0 ? setCart((p) => p.filter((i) => i.productId !== pid)) : setCart((p) => p.map((i) => i.productId === pid ? Object.assign(Object.assign({}, i), { quantity: q }) : i)), onRemove: (pid) => setCart((p) => p.filter((i) => i.productId !== pid)), onClearCart: () => setCart([]), onOrderComplete: (u) => { if (Array.isArray(u))
+        cartOpen && (React.createElement(CartDrawer, { cart: cart, products: orderedProducts, settings: settings, currency: currency, user: user, token: token, addresses: addresses, onClose: () => setCartOpen(false), onUpdateQty: (key, q) => {
+                if (q <= 0) {
+                    setCart((p) => p.filter((i) => (i.key || makeCartKey(i.productId, i.size, i.color)) !== key));
+                    return;
+                }
+                setCart((prev) => {
+                    const target = prev.find((i) => (i.key || makeCartKey(i.productId, i.size, i.color)) === key);
+                    if (!target)
+                        return prev;
+                    const prod = productsRef.current.find((x) => x.id === target.productId);
+                    const stock = prod ? Number(prod.stock || 0) : q;
+                    const othersQty = prev.reduce((sum, i) => sum + ((i.productId === target.productId && (i.key || makeCartKey(i.productId, i.size, i.color)) !== key) ? i.quantity : 0), 0);
+                    const maxAllowed = Math.max(0, stock - othersQty);
+                    const nextQ = Math.min(q, maxAllowed);
+                    if (nextQ <= 0)
+                        return prev.filter((i) => (i.key || makeCartKey(i.productId, i.size, i.color)) !== key);
+                    return prev.map((i) => (i.key || makeCartKey(i.productId, i.size, i.color)) === key ? Object.assign(Object.assign({}, i), { quantity: nextQ }) : i);
+                });
+            }, onRemove: (key) => setCart((p) => p.filter((i) => (i.key || makeCartKey(i.productId, i.size, i.color)) !== key)), onClearCart: () => setCart([]), onOrderComplete: (u) => { if (Array.isArray(u))
                 setProducts(u); }, onOpenAuth: (m) => setAuthModalMode(m), onOpenCustomerOrders: () => openCustomerPanel('orders'), onToast: addToast })),
+        variantPickerProduct && (React.createElement(VariantPickerModal, { product: variantPickerProduct, currency: currency, inCartQty: cart.reduce((sum, i) => sum + (i.productId === variantPickerProduct.id ? i.quantity : 0), 0), onClose: () => setVariantPickerProduct(null), onConfirm: (prod, qty, variant, buyNow) => {
+                if (addToCart(prod, qty, variant)) {
+                    setVariantPickerProduct(null);
+                    if (buyNow)
+                        setCartOpen(true);
+                }
+            } })),
         React.createElement("div", { className: "toast-stack", "aria-live": "polite" }, toasts.map((t) => (React.createElement("div", { key: t.id, className: 'toast ' + t.type },
             React.createElement("i", { className: t.type === 'success' ? 'fa-solid fa-circle-check' : t.type === 'error' ? 'fa-solid fa-circle-exclamation' : 'fa-solid fa-circle-info' }),
             React.createElement("span", null, t.message)))))));
